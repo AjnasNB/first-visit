@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="ml">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>First Visit | അക്ഷയ സന്ദർശനത്തിനുള്ള പട്ടിക</title>
+  <style>
+    @font-face {
+      font-family: 'First Visit Malayalam';
+      src: url('./fonts/noto-sans-malayalam-wght.woff2') format('woff2');
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      unicode-range: U+0D00-0D7F, U+200C-200D;
+    }
+    :root {
+      color-scheme: light;
+      --green: oklch(0.35 0.077 160);
+      --hover: oklch(0.43 0.08 160);
+      --wash: oklch(0.97 0.013 161);
+      --mint: oklch(0.91 0.06 159);
+      --ink: oklch(0.24 0.03 163);
+      --muted: oklch(0.43 0.025 163);
+      --line: oklch(0.83 0.023 162);
+      --alert: oklch(0.43 0.14 30);
+      --white: oklch(1 0 0);
+      font-family: 'First Visit Malayalam', 'Nirmala UI', Kartika, system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--wash);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    [hidden] { display: none !important; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.45; text-wrap: balance; }
+    p { max-width: 65ch; }
+    button, textarea, select { font: inherit; }
+    button, a, select { -webkit-tap-highlight-color: transparent; }
+    button, select { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--hover); outline-offset: 3px; }
+    a { color: var(--green); text-underline-offset: 0.19em; }
+    .wrap { max-width: 58rem; margin-inline: auto; padding-inline: 1.125rem; }
+    header { background: var(--green); color: var(--white); }
+    header :focus-visible { outline-color: var(--mint); }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
+    .brand { display: flex; align-items: center; gap: .65rem; font: 700 1.2rem/1.15 system-ui, sans-serif; }
+    .brand-mark { display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; border: 1px solid var(--mint); border-radius: 8px; color: var(--mint); }
+    .language { font: 600 .94rem/1.3 system-ui, sans-serif; border: 1px solid var(--mint); color: inherit; background: transparent; padding: .55rem .75rem; min-height: 44px; border-radius: 8px; }
+    .language:hover { background: var(--hover); }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 15.5rem; gap: 1.25rem; padding-block: 2.25rem 3rem; align-items: start; }
+    .workspace { min-width: 0; background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: clamp(1rem, 4vw, 2rem); }
+    .stage { color: var(--muted); font-size: .91rem; margin-block-end: .55rem; }
+    h1 { font-size: 1.65rem; }
+    h2 { font-size: 1.12rem; }
+    .intro { color: var(--muted); margin-block: .55rem 1.4rem; }
+    .examples { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: .5rem 1.1rem; }
+    .examples button { font-size: .88rem; }
+    .btn { min-height: 44px; padding: .55rem .9rem; background: var(--white); border: 1px solid var(--line); color: var(--green); border-radius: 8px; font-weight: 650; transition: background 150ms ease; }
+    .btn:hover { background: var(--wash); }
+    .primary { background: var(--green); border-color: var(--green); color: var(--white); }
+    .primary:hover { background: var(--hover); }
+    label { display: block; font-weight: 700; }
+    .hint, .note { color: var(--muted); font-size: .9rem; }
+    textarea { display: block; width: 100%; resize: vertical; min-height: 8em; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: var(--wash); padding: .8rem; margin-block: .5rem .45rem; }
+    textarea[aria-invalid="true"] { border-color: var(--alert); }
+    .error { color: var(--alert); font-weight: 650; margin-block-start: .65rem; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block-start: 1.2rem; }
+    .progress { list-style: none; padding: 0; margin: .55rem 0 1.35rem; }
+    .progress li { display: flex; gap: .65rem; align-items: center; min-height: 2.25rem; color: var(--muted); font-size: .93rem; }
+    .progress span { display: grid; place-items: center; inline-size: 1.6rem; block-size: 1.6rem; flex: 0 0 1.6rem; font: 600 .8rem system-ui, sans-serif; border: 1px solid var(--line); border-radius: 50%; }
+    .progress [aria-current="step"] { color: var(--green); font-weight: 700; }
+    .progress [aria-current="step"] span { background: var(--mint); border-color: var(--mint); }
+    aside { padding: .35rem .25rem; }
+    aside section + section { padding-block-start: 1rem; border-block-start: 1px solid var(--line); }
+    aside h2 { font-size: 1rem; }
+    aside p, aside a { font-size: .92rem; }
+    aside p { margin-block: .35rem .55rem; }
+    .scope { background: var(--wash); border-radius: 8px; padding: .75rem .9rem; margin-block-end: .85rem; }
+    .scope p { color: var(--muted); font-size: .95rem; }
+    .doc-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .65rem; padding-block: .62rem; border-block-end: 1px solid var(--line); }
+    select { max-width: 100%; min-height: 44px; color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: 7px; padding-inline: .65rem; }
+    .next { padding: .9rem 1rem; background: var(--mint); border-radius: 8px; margin-block-end: 1rem; }
+    .next p { margin-block-start: .3rem; }
+    .result-group { padding-block: .7rem; border-block-end: 1px solid var(--line); }
+    .result-group ul { margin-block: .4rem 0; padding-inline-start: 1.3rem; }
+    .result-group li + li { margin-block-start: .35rem; }
+    .result-note { margin-block-start: .7rem; }
+    .correction { margin-block-start: 1rem; }
+    .correction-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: .45rem; margin-block: .4rem; }
+    .correction input { font: inherit; color: var(--ink); min-height: 44px; min-width: 0; padding: .5rem .65rem; border: 1px solid var(--line); border-radius: 8px; flex: 1 1 16rem; }
+    .correction input::placeholder, textarea::placeholder { color: var(--muted); }
+    .handoff { margin-block-start: .75rem; }
+    #voice-status { margin-block-start: .45rem; }
+    .inline-source { display: block; margin-block-start: .45rem; font-size: .93rem; }
+    @media (max-width: 720px) {
+      .topbar { min-height: 3.75rem; }
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; padding-block: 1rem 1.75rem; }
+      aside { padding-inline: .25rem; }
+      .progress { display: flex; flex-wrap: wrap; gap: .4rem .8rem; margin-block: .4rem .75rem; }
+      .progress li { gap: .36rem; }
+      h1 { font-size: 1.45rem; }
+    }
+    @media (max-width: 360px) { .doc-row { grid-template-columns: 1fr; gap: .25rem; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+    @media print {
+      :root, header { background: white; color: black; }
+      .wrap { max-width: none; padding: 0; }
+      .layout { display: block; padding: 0; }
+      header, aside, .workspace .actions, .stage, #voice-status { display: none; }
+      .workspace { border: 0; padding: 0; }
+      .next { background: white; border: 1px solid currentColor; }
+      .result-group { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand" lang="en"><span class="brand-mark" aria-hidden="true">✓</span> First Visit</div>
+      <button id="language" class="language" type="button" lang="en">English</button>
+    </div>
+  </header>
+  <main class="wrap layout">
+    <section class="workspace" aria-labelledby="heading">
+      <p class="stage" id="stage"></p>
+      <h1 id="heading" tabindex="-1"></h1>
+      <p id="intro" class="intro"></p>
+
+      <form id="capture" novalidate>
+        <p class="hint" data-copy="examples"></p>
+        <div class="examples" id="examples"></div>
+        <label for="transcript" data-copy="inputLabel"></label>
+        <textarea id="transcript" dir="auto" maxlength="600" rows="4" aria-describedby="input-hint input-error"></textarea>
+        <p id="input-hint" class="hint" data-copy="inputHint"></p>
+        <p id="input-error" class="error" role="alert" hidden></p>
+        <div class="actions"><button class="btn primary" type="submit" data-copy="reviewButton"></button></div>
+      </form>
+
+      <form id="review" hidden>
+        <div class="scope"><h2 data-copy="service"></h2><p id="purpose"></p></div>
+        <div id="choices"></div>
+        <p class="note result-note" data-copy="reviewNote"></p>
+        <div class="correction">
+          <label for="correction" data-copy="correctionLabel"></label>
+          <div class="correction-row">
+            <input id="correction" type="text" maxlength="250" autocomplete="off" aria-describedby="correction-hint correction-feedback">
+            <button class="btn" id="apply-correction" type="button" data-copy="applyCorrection"></button>
+          </div>
+          <p class="hint" id="correction-hint" data-copy="correctionHint"></p>
+          <p class="note" id="correction-feedback" role="status"></p>
+        </div>
+        <div class="actions">
+          <button class="btn primary" type="submit" data-copy="buildButton"></button>
+          <button class="btn" id="edit-text" type="button" data-copy="editSpeech"></button>
+        </div>
+      </form>
+
+      <section id="result" aria-labelledby="heading" hidden>
+        <div class="next"><h2 data-copy="next"></h2><p id="next-description"></p></div>
+        <div class="result-group"><h2 data-copy="have"></h2><ul id="bring"></ul></div>
+        <div class="result-group">
+          <h2 data-copy="ask"></h2>
+          <ul id="questions"></ul>
+          <a class="inline-source source-link" href="https://edistrict.kerala.gov.in/generalService.htm?event=faq" data-copy="source"></a>
+        </div>
+        <p class="note result-note" data-copy="resultNote"></p>
+        <p class="hint handoff"><a href="https://edistrict.kerala.gov.in/" data-copy="portal"></a></p>
+        <div class="actions">
+          <button class="btn primary" id="print" type="button" data-copy="print"></button>
+          <button class="btn" id="listen" type="button" data-copy="listen" hidden></button>
+          <button class="btn" id="edit-review" type="button" data-copy="change"></button>
+          <button class="btn" id="reset" type="button" data-copy="reset"></button>
+        </div>
+        <p id="voice-status" class="hint" role="status"></p>
+      </section>
+    </section>
+
+    <aside>
+      <section>
+        <h2 data-copy="steps"></h2>
+        <ol class="progress" id="progress"></ol>
+      </section>
+      <section>
+        <h2 data-copy="privacy"></h2>
+        <p data-copy="privacyBody"></p>
+        <a class="source-link" href="https://edistrict.kerala.gov.in/generalService.htm?event=faq" data-copy="source"></a>
+      </section>
+    </aside>
+  </main>
+  <script>
+    const byId = (id) => document.getElementById(id);
+    const sections = ['capture', 'review', 'result'];
+    const statusList = ['unknown', 'have', 'missing'];
+    const speech = window.speechSynthesis;
+
+    const documents = [
+      { key: 'ration', ml: 'റേഷൻ കാർഡ്', en: 'Ration card', aliases: ['റേഷൻ കാർഡ', 'റേഷൻകാർഡ', 'ration card'] },
+      { key: 'salary', ml: 'ശമ്പള സർട്ടിഫിക്കറ്റ്', en: 'Salary certificate', incomeProof: true, aliases: ['ശമ്പള സർട്ടിഫിക്കറ്റ', 'ശമ്പളസർട്ടിഫിക്കറ്റ', 'salary certificate'] },
+      { key: 'tax', ml: 'ആദായനികുതി റിട്ടേൺ', en: 'Income tax return', incomeProof: true, aliases: ['ആദായനികുതി റിട്ടേൺ', 'income tax return', 'it return', 'itr'] },
+      { key: 'form16', ml: 'ഫോം 16', en: 'Form 16', incomeProof: true, aliases: ['ഫോം 16', 'form 16', 'form sixteen'] },
+      { key: 'other', ml: 'വരുമാനം തെളിയിക്കുന്ന മറ്റൊരു രേഖ', en: 'Other proof of income', incomeProof: true, aliases: ['വരുമാന രേഖ', 'വരുമാനം തെളിയിക്കുന്ന രേഖ', 'income proof', 'proof of income'] },
+    ];
+    const samples = [
+      { ml: ['സാധാരണ അപേക്ഷ', 'സ്കോളർഷിപ്പിന് വരുമാന സർട്ടിഫിക്കറ്റ് വേണം. റേഷൻ കാർഡുണ്ട്. ശമ്പള സർട്ടിഫിക്കറ്റ് ഇല്ല.'], en: ['Typical request', 'I need an income certificate for a scholarship. I have a ration card. I don’t have a salary certificate.'] },
+      { ml: ['പറഞ്ഞത് തിരുത്തൽ', 'Income certificate വേണം. റേഷൻ കാർഡ് ഇല്ല. അല്ല, റേഷൻ കാർഡ് ഉണ്ട്. Salary certificate ഇല്ല. Form 16 ഉണ്ട്.'], en: ['Spoken correction', 'I need an income certificate. No ration card. Actually, I have a ration card. I do not have a salary certificate. I have Form 16.'] },
+      { ml: ['രേഖ ഏതെന്ന് അറിയില്ല', 'സ്കോളർഷിപ്പിന് വരുമാന സർട്ടിഫിക്കറ്റ് വേണം. വരുമാന രേഖ ഉണ്ടോ എന്ന് അറിയില്ല.'], en: ['Unsure about documents', 'I need an income certificate for a scholarship. I’m not sure if I have proof of income.'] },
+    ];
+
+    const copy = {
+      ml: {
+        pageTitle: 'First Visit | അക്ഷയ സന്ദർശനത്തിനുള്ള പട്ടിക',
+        titles: ['അക്ഷയയിലേക്ക് പോകും മുമ്പ്', 'രേഖകൾ ഒന്ന് പരിശോധിക്കാം', 'അക്ഷയയിൽ കാണിക്കാനുള്ള പട്ടിക'],
+        intros: ['സ്കോളർഷിപ്പിന് വരുമാന സർട്ടിഫിക്കറ്റ് വേണമെങ്കിൽ, കൈയിലുള്ള രേഖകൾ പറഞ്ഞ് ഒരു പട്ടിക തയ്യാറാക്കാം.', 'പറഞ്ഞതിൽ നിന്ന് തിരിച്ചറിഞ്ഞ രേഖകൾ താഴെയുണ്ട്. തെറ്റുണ്ടെങ്കിൽ തിരുത്താം.', 'ഈ പട്ടിക അക്ഷയ കേന്ദ്രത്തിലെ ജീവനക്കാരനെ കാണിക്കാം.'],
+        stepNames: ['പറയുക', 'പരിശോധിക്കുക', 'പട്ടിക'], steps: 'മൂന്ന് ഘട്ടങ്ങൾ', stage: (n) => `ഘട്ടം ${n} / 3`,
+        examples: 'ഉദാഹരണം പരീക്ഷിക്കുക', inputLabel: 'എന്താണ് വേണ്ടത്? കൈയിൽ ഏതൊക്കെ രേഖകളുണ്ട്?',
+        inputHint: 'Wispr Flow ഉപയോഗിച്ച് ഈ ബോക്സിലേക്ക് സംസാരിക്കാം. ടൈപ്പ് ചെയ്യാനും കഴിയും. രേഖകളുടെ നമ്പറുകൾ നൽകേണ്ടതില്ല.',
+        placeholder: 'സ്കോളർഷിപ്പിന് വരുമാന സർട്ടിഫിക്കറ്റ് വേണം…',
+        reviewButton: 'രേഖകൾ പരിശോധിക്കുക', buildButton: 'പട്ടിക തയ്യാറാക്കുക', editSpeech: 'പറഞ്ഞത് തിരുത്തുക',
+        service: 'വരുമാന സർട്ടിഫിക്കറ്റ്', scholarship: 'ആവശ്യം · സ്കോളർഷിപ്പ്', unspecified: 'ആവശ്യം വ്യക്തമാക്കിയിട്ടില്ല',
+        statuses: { unknown: 'ഉറപ്പില്ല', have: 'കൈയിലുണ്ട്', missing: 'കൈയിലില്ല' },
+        reviewNote: 'ഒരു രേഖ കൈയിലുണ്ടോ എന്ന് വ്യക്തമല്ലെങ്കിൽ “ഉറപ്പില്ല” എന്ന് തിരഞ്ഞെടുക്കാം.',
+        correctionLabel: 'ഒരു രേഖ തിരുത്തണോ?', correctionHint: 'Wispr Flow ഉപയോഗിച്ച് തിരുത്തൽ പറയാം. ഉദാഹരണം: “ഫോം 16 ഉണ്ട്.”',
+        correctionPlaceholder: 'ഫോം 16 ഉണ്ട്', applyCorrection: 'തിരുത്തൽ ചേർക്കുക',
+        correctionOk: 'തിരുത്തൽ ചേർത്തു. രേഖയുടെ നില വീണ്ടും പരിശോധിക്കുക.',
+        correctionError: 'ഏത് രേഖയാണ്, കൈയിലുണ്ടോ ഇല്ലയോ എന്ന് പറയുക. അല്ലെങ്കിൽ മുകളിലെ പട്ടികയിൽ തിരുത്തുക.',
+        empty: 'ഒരു ഉദാഹരണം തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ വരുമാന സർട്ടിഫിക്കറ്റ് വേണമെന്ന് പറഞ്ഞ് തുടങ്ങുക.',
+        scopeError: 'ഈ ഡെമോ വരുമാന സർട്ടിഫിക്കറ്റിനാണ്. അതാണ് വേണ്ടതെങ്കിൽ വീണ്ടും പറയുക, അല്ലെങ്കിൽ ഒരു ഉദാഹരണം തിരഞ്ഞെടുക്കുക.',
+        next: 'അടുത്തതായി ചെയ്യേണ്ടത്',
+        nextWithProof: 'കൈയിലുള്ള രേഖകൾ അക്ഷയ കേന്ദ്രത്തിൽ കാണിക്കുക. വരുമാനം തെളിയിക്കാൻ അവ സ്വീകരിക്കുമോ എന്ന് ചോദിക്കുക.',
+        nextWithoutProof: 'വരുമാനം തെളിയിക്കാൻ നിങ്ങളുടെ സാഹചര്യത്തിൽ ഏത് രേഖ നൽകാമെന്ന് അക്ഷയ കേന്ദ്രത്തിൽ ചോദിക്കുക.',
+        have: 'കൈയിലുള്ളതായി പറഞ്ഞ രേഖകൾ', ask: 'കേന്ദ്രത്തിൽ ചോദിക്കാനുള്ളത്',
+        none: 'കൈയിലുള്ള രേഖകളൊന്നും ഇതുവരെ സ്ഥിരീകരിച്ചിട്ടില്ല.',
+        rationQuestion: 'റേഷൻ കാർഡ് കൈയിലില്ലെങ്കിൽ അല്ലെങ്കിൽ ഉറപ്പില്ലെങ്കിൽ എന്ത് ചെയ്യണമെന്ന് ചോദിക്കുക.',
+        proofQuestion: 'വരുമാനം തെളിയിക്കാൻ ശമ്പള സർട്ടിഫിക്കറ്റ്, ഫോം 16, ആദായനികുതി റിട്ടേൺ അല്ലെങ്കിൽ മറ്റൊരു രേഖ സ്വീകരിക്കുമോ എന്ന് ചോദിക്കുക.',
+        checkProof: 'കൈയിലുള്ള വരുമാന രേഖ സ്വീകരിക്കുമോ എന്നും വേറെ രേഖകൾ ആവശ്യമുണ്ടോ എന്നും ചോദിക്കുക.',
+        scholarshipQuestion: 'സ്കോളർഷിപ്പിന്റെ അവസാന തീയതി അറിയിക്കുക.',
+        resultNote: 'സാഹചര്യത്തിന് ബാധകമായ രേഖകൾ അക്ഷയ കേന്ദ്രത്തിലെ ജീവനക്കാരൻ സ്ഥിരീകരിക്കും.',
+        print: 'പട്ടിക പ്രിന്റ് ചെയ്യുക', listen: 'അടുത്ത ഘട്ടം കേൾക്കുക', change: 'രേഖകൾ തിരുത്തുക', reset: 'വീണ്ടും തുടങ്ങുക',
+        spokenError: 'ശബ്ദം കേൾപ്പിക്കാൻ കഴിഞ്ഞില്ല. അടുത്ത ഘട്ടം മുകളിൽ വായിക്കാം.',
+        privacy: 'രേഖകളുടെ പേരുകൾ മാത്രം', privacyBody: 'ഈ ഡെമോയിലെ വിവരങ്ങൾ ഈ പേജിൽ മാത്രമാണ്. ഉദാഹരണങ്ങൾ ഉപയോഗിച്ച് പരീക്ഷിക്കാം.',
+        source: 'കേരള ഇ-ഡിസ്ട്രിക്റ്റ് രേഖാ മാർഗ്ഗനിർദ്ദേശം',
+        portal: 'ഔദ്യോഗിക ഇ-ഡിസ്ട്രിക്റ്റ് പോർട്ടൽ',
+      },
+      en: {
+        pageTitle: 'First Visit | Akshaya checklist',
+        titles: ['Before you visit Akshaya', 'Check the documents', 'Your Akshaya visit checklist'],
+        intros: ['Tell us what you have to prepare for a scholarship income-certificate visit.', 'Check what the demo understood. You can correct any item.', 'Show this checklist to the Akshaya centre operator.'],
+        stepNames: ['Describe', 'Review', 'Checklist'], steps: 'Three steps', stage: (n) => `Step ${n} of 3`,
+        examples: 'Try an example', inputLabel: 'What do you need? Which documents do you have?',
+        inputHint: 'Dictate into this field with Wispr Flow or type. Enter document types only.', placeholder: 'I need an income certificate for a scholarship…',
+        reviewButton: 'Review documents', buildButton: 'Make checklist', editSpeech: 'Edit request',
+        service: 'Income certificate', scholarship: 'Purpose · Scholarship', unspecified: 'Purpose unspecified',
+        statuses: { unknown: 'Not sure', have: 'I have it', missing: 'I don’t have it' },
+        reviewNote: 'Choose “Not sure” for any document you cannot confirm.',
+        correctionLabel: 'Need to correct a document?', correctionHint: 'Dictate a correction with Wispr Flow, for example “I have Form 16.”',
+        correctionPlaceholder: 'I have Form 16', applyCorrection: 'Apply correction',
+        correctionOk: 'Correction applied. Check the updated document status.',
+        correctionError: 'Name the document and say whether you have it, or change its status in the list above.',
+        empty: 'Try an example or describe your income-certificate request.',
+        scopeError: 'This demo covers income certificates. Say “income certificate” if that is what you need, or try an example.',
+        next: 'What to do next',
+        nextWithProof: 'Show your documents at the Akshaya centre and ask whether they accept your proof of income.',
+        nextWithoutProof: 'Ask the Akshaya centre which proof of income they can accept for your situation.',
+        have: 'Documents you said you have', ask: 'Questions for the operator', none: 'You haven’t confirmed any documents yet.',
+        rationQuestion: 'Ask what to do if you don’t have a ration card or are unsure about it.',
+        proofQuestion: 'Ask if a salary certificate, Form 16, income tax return or another document can serve as proof of income.',
+        checkProof: 'Ask which of your income documents they can accept and whether you need anything else.',
+        scholarshipQuestion: 'Tell the operator your scholarship deadline.',
+        resultNote: 'The operator confirms which documents apply to your situation.',
+        print: 'Print checklist', listen: 'Hear next step', change: 'Change documents', reset: 'Start over',
+        spokenError: 'Audio could not play. You can read the next step above.',
+        privacy: 'Document types only', privacyBody: 'The demo keeps your entries in this page. Use the examples to try it out.',
+        source: 'Kerala e-District document guidance',
+        portal: 'Official Kerala e-District portal',
+      },
+    };
+
+    let language = 'ml';
+    let stage = 0;
+    let request;
+    let errorKey;
+    let correctionFeedback;
+
+    const expression = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const matchAlias = (alias) => /^[a-z]/.test(alias)
+      ? `\\b${expression(alias)}\\b`
+      : expression(alias);
+    const unclear = /അറിയില്ല|ഉറപ്പില്ല|സംശയം|not sure|unsure|don't know|do not know|maybe/iu;
+    const missing = /ഇല്ല|കിട്ടിയിട്ടില്ല|ലഭിച്ചിട്ടില്ല|\bno\b|don't have|do not have|haven't|have not|without|missing/iu;
+    const present = /[ഉു]ണ്ട[്ു]|കൈവശം|കിട്ടി|ലഭിച്ചു|\bhave\b|\bgot\b|available|with me/iu;
+
+    const normalize = (input) => input.normalize('NFC').toLowerCase().replace(/[‘’]/g, "'");
+
+    function documentStatuses(text) {
+      const statuses = {};
+      const clauses = text.split(/[.!?;\n,]+|\b(?:but|actually)\b|അല്ല[, ]+/u);
+      for (const clause of clauses) {
+        const mentions = documents.filter((doc) => new RegExp(doc.aliases.map(matchAlias).join('|'), 'iu').test(clause));
+        // Multiple document types can share one verb. Leave that clause for manual review.
+        const clear = mentions.length === 1 && !unclear.test(clause);
+        for (const { key } of mentions) {
+          if (!clear) statuses[key] = 'unknown';
+          else if (missing.test(clause)) statuses[key] = 'missing';
+          else if (present.test(clause)) statuses[key] = 'have';
+        }
+      }
+      return statuses;
+    }
+
+    function parseTranscript(input) {
+      const text = normalize(input);
+      const hasService = /വരുമാന\s*സർട്ടിഫിക്കറ്റ|വരുമാന\s*സാക്ഷ്യപത്രം|\bincome[\s-]+certificate\b/iu.test(text);
+      const otherService = /ജനന\s*സർട്ടിഫിക്കറ്റ|മരണ\s*സർട്ടിഫിക്കറ്റ|ജാതി\s*സർട്ടിഫിക്കറ്റ|\b(?:birth|death|caste|residence) certificate\b/iu.test(text);
+      if (!hasService || otherService) return null;
+      const statuses = Object.fromEntries(documents.map(({ key }) => [key, 'unknown']));
+      Object.assign(statuses, documentStatuses(text));
+      return { scholarship: /സ്കോളർഷിപ്പ്|സ്കോളർഷിപ്പിന്|\bscholarship\b/iu.test(text), statuses };
+    }
+
+    function buildResult({ scholarship, statuses }) {
+      const words = copy[language];
+      const confirmed = documents.filter(({ key }) => statuses[key] === 'have');
+      const proof = confirmed.some((document) => document.incomeProof);
+      const questions = [proof ? words.checkProof : words.proofQuestion];
+      if (statuses.ration !== 'have') questions.push(words.rationQuestion);
+      if (scholarship) questions.push(words.scholarshipQuestion);
+      return {
+        next: proof ? words.nextWithProof : words.nextWithoutProof,
+        documents: confirmed.length ? confirmed.map((document) => document[language]) : [words.none],
+        questions,
+      };
+    }
+
+    function option(value, label, selected) {
+      const element = document.createElement('option');
+      element.value = value;
+      element.textContent = label;
+      element.selected = selected;
+      return element;
+    }
+
+    function list(id, items) {
+      byId(id).replaceChildren(...items.map((text) => {
+        const bullet = document.createElement('li');
+        bullet.textContent = text;
+        return bullet;
+      }));
+    }
+
+    function localVoice() {
+      const locale = language === 'ml' ? 'ml' : 'en';
+      return speech?.getVoices().find((voice) => voice.localService && voice.lang.toLowerCase().split(/[-_]/)[0] === locale);
+    }
+
+    function render() {
+      const words = copy[language];
+      document.documentElement.lang = language;
+      document.title = words.pageTitle;
+      byId('language').textContent = language === 'ml' ? 'English' : 'മലയാളം';
+      byId('language').lang = language === 'ml' ? 'en' : 'ml';
+      byId('stage').textContent = words.stage(stage + 1);
+      byId('heading').textContent = words.titles[stage];
+      byId('intro').textContent = words.intros[stage];
+      document.querySelectorAll('[data-copy]').forEach((node) => {
+        node.textContent = words[node.dataset.copy];
+      });
+      sections.forEach((id, index) => { byId(id).hidden = stage !== index; });
+      byId('transcript').placeholder = words.placeholder;
+      byId('correction').placeholder = words.correctionPlaceholder;
+      byId('correction-feedback').textContent = correctionFeedback ? words[correctionFeedback] : '';
+      byId('input-error').hidden = !errorKey;
+      byId('input-error').textContent = errorKey ? words[errorKey] : '';
+      byId('transcript').setAttribute('aria-invalid', String(Boolean(errorKey)));
+
+      byId('progress').replaceChildren(...words.stepNames.map((label, index) => {
+        const item = document.createElement('li');
+        const number = document.createElement('span');
+        number.textContent = index + 1;
+        number.setAttribute('aria-hidden', 'true');
+        if (stage === index) item.setAttribute('aria-current', 'step');
+        item.append(number, label);
+        return item;
+      }));
+
+      if (stage === 0) {
+        byId('examples').replaceChildren(...samples.map((sample) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'btn';
+          button.textContent = sample[language][0];
+          button.addEventListener('click', () => {
+            byId('transcript').value = sample[language][1];
+            clearError();
+            byId('transcript').focus();
+          });
+          return button;
+        }));
+      }
+
+      if (stage === 1) {
+        byId('purpose').textContent = request.scholarship ? words.scholarship : words.unspecified;
+        byId('choices').replaceChildren(...documents.map((doc) => {
+          const row = document.createElement('div');
+          const label = document.createElement('label');
+          const select = document.createElement('select');
+          row.className = 'doc-row';
+          select.id = `doc-${doc.key}`;
+          label.htmlFor = select.id;
+          label.textContent = doc[language];
+          select.append(...statusList.map((status) => option(status, words.statuses[status], request.statuses[doc.key] === status)));
+          select.addEventListener('change', () => { request.statuses[doc.key] = select.value; });
+          row.append(label, select);
+          return row;
+        }));
+      }
+
+      if (stage === 2) {
+        const result = buildResult(request);
+        byId('next-description').textContent = result.next;
+        list('bring', result.documents);
+        list('questions', result.questions);
+      }
+      byId('listen').hidden = !localVoice();
+      byId('voice-status').textContent = '';
+    }
+
+    function go(nextStage) {
+      speech?.cancel();
+      byId('correction').value = '';
+      correctionFeedback = undefined;
+      stage = nextStage;
+      render();
+      byId('heading').focus();
+    }
+
+    function clearError() {
+      errorKey = undefined;
+      byId('input-error').hidden = true;
+      byId('transcript').removeAttribute('aria-invalid');
+    }
+
+    byId('capture').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const text = byId('transcript').value.trim();
+      const next = parseTranscript(text);
+      if (!next) {
+        errorKey = text ? 'scopeError' : 'empty';
+        byId('input-error').textContent = copy[language][errorKey];
+        byId('input-error').hidden = false;
+        byId('transcript').setAttribute('aria-invalid', 'true');
+        byId('transcript').focus();
+        return;
+      }
+      clearError();
+      request = next;
+      go(1);
+    });
+    byId('review').addEventListener('submit', (event) => { event.preventDefault(); go(2); });
+    byId('apply-correction').addEventListener('click', () => {
+      const input = byId('correction');
+      const changes = documentStatuses(normalize(input.value));
+      if (!Object.keys(changes).length) {
+        correctionFeedback = 'correctionError';
+        byId('correction-feedback').textContent = copy[language][correctionFeedback];
+        input.focus();
+        return;
+      }
+      Object.assign(request.statuses, changes);
+      correctionFeedback = 'correctionOk';
+      input.value = '';
+      render();
+    });
+    byId('correction').addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !event.isComposing) {
+        event.preventDefault();
+        byId('apply-correction').click();
+      }
+    });
+    byId('language').addEventListener('click', () => {
+      speech?.cancel();
+      language = language === 'ml' ? 'en' : 'ml';
+      render();
+    });
+    byId('transcript').addEventListener('input', clearError);
+    byId('edit-text').addEventListener('click', () => go(0));
+    byId('edit-review').addEventListener('click', () => go(1));
+    byId('reset').addEventListener('click', () => {
+      byId('transcript').value = '';
+      request = undefined;
+      clearError();
+      go(0);
+    });
+    byId('print').addEventListener('click', () => window.print());
+    byId('listen').addEventListener('click', () => {
+      const voice = localVoice();
+      if (!voice) return;
+      speech.cancel();
+      const message = new SpeechSynthesisUtterance(byId('next-description').textContent);
+      message.voice = voice;
+      message.lang = voice.lang;
+      message.rate = 0.92;
+      message.onerror = (event) => {
+        if (!['canceled', 'interrupted'].includes(event.error)) byId('voice-status').textContent = copy[language].spokenError;
+      };
+      speech.speak(message);
+    });
+    speech?.addEventListener('voiceschanged', () => { byId('listen').hidden = !localVoice(); });
+    render();
+  </script>
+</body>
+</html>
