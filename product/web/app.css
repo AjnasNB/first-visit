@@ -1,0 +1,132 @@
+@font-face {
+  font-family: 'First Visit Malayalam';
+  src: url('./fonts/noto-sans-malayalam-wght.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0D00-0D7F, U+200C-200D;
+}
+:root {
+  --paper: #f7f5ee;
+  --surface: #fffefa;
+  --ink: #17332b;
+  --muted: #465c54;
+  --green: #124339;
+  --forest: #0f3c32;
+  --pale: #e1e9a7;
+  --border: #cecfc0;
+  --focus: #855627;
+  --serif: 'First Visit Malayalam', Georgia, serif;
+  --sans: 'First Visit Malayalam', 'Segoe UI', system-ui, sans-serif;
+  color-scheme: light;
+  font: 16px/1.5 var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+}
+* {box-sizing: border-box}
+body {margin: 0}
+h1, h2, p, dl {margin: 0}
+button, input, select, textarea {font: inherit}
+button {cursor: pointer}
+button:disabled {cursor: default; opacity: .55}
+a {color: var(--green); text-underline-offset: .22em}
+[hidden] {display: none !important}
+:focus-visible {outline: 3px solid var(--focus); outline-offset: 3px}
+.skip {position: absolute; inset-inline-start: 1rem; top: .7rem; transform: translateY(-200%); background: white; z-index: 1; padding: .5rem}
+.skip:focus {transform: none}
+.shell {width: min(1120px, calc(100% - 42px)); margin-inline: auto}
+.site-header {border-bottom: 1px solid var(--border)}
+.header-row {min-height: 68px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 22px}
+.header-row nav {display: flex; gap: clamp(12px, 4vw, 34px)}
+.header-row nav a {font-weight: 680; text-decoration: none; padding: .65rem 0}
+.header-row nav a:hover {text-decoration: underline}
+.header-row > button {justify-self: end}
+.wordmark {font-weight: 830; font-size: 1.16rem; white-space: nowrap; text-decoration: none; letter-spacing: -.02em}
+.mark {display: inline-grid; place-items: center; width: 35px; height: 35px; margin-inline-end: .32rem; border-radius: .5rem; color: var(--pale); background: var(--forest)}
+.hero {display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, .44fr); align-items: end; gap: 26px; padding-block: clamp(30px, 6vw, 75px) clamp(22px, 4vw, 35px)}
+.eyebrow {font-size: .79rem; letter-spacing: .095em; font-weight: 800}
+.hero h1 {font: 550 clamp(2.25rem, 6.6vw, 5.3rem)/1.06 var(--serif); letter-spacing: -.052em; max-width: 15ch; margin: 8px 0 12px}
+:lang(ml) .hero h1 {font-size: clamp(2rem, 5.2vw, 4.3rem); line-height: 1.2; letter-spacing: normal; max-width: 18ch}
+.hero-intro {font-size: clamp(1.03rem, 2.2vw, 1.22rem); max-width: 47ch; color: var(--muted)}
+.hero-aside {border-inline-start: 3px solid #9aab50; padding-inline-start: 15px; padding-block: 4px; font-size: .91rem}
+.hero-aside p {color: var(--muted); margin-bottom: .4rem}
+.hero-aside span {display: block; font-weight: 730}
+.hero-aside span::before {content: '↳'; color: var(--green); display: inline-block; width: 1.25rem}
+.workspace {display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 16px; align-items: stretch; scroll-margin-top: 16px}
+.card, .result {border: 1px solid var(--border); border-radius: 17px; padding: clamp(17px, 3vw, 29px)}
+.card {background: var(--surface)}
+.section-heading {display: flex; gap: 10px; align-items: center; margin-bottom: 13px}
+.step {display: inline-grid; place-items: center; width: 28px; height: 28px; flex: 0 0 28px; border-radius: 50%; background: #edf0e0; font-weight: 800; font-size: .84rem}
+h2 {font-size: 1.16rem; line-height: 1.3}
+label {display: block; font-weight: 650; font-size: .94rem}
+textarea, select, input[type=number] {width: 100%; margin-top: 5px; border: 1px solid #a7aea0; border-radius: 7px; min-height: 44px; padding: 8px 10px; background: #fbfbf5; color: var(--ink)}
+textarea {display: block; min-height: 86px; resize: vertical}
+textarea::placeholder {color: #57685e}
+.muted {color: var(--muted); font-size: .9rem}
+#voice-tip {margin: 7px 0 12px}
+.row {display: flex; flex-wrap: wrap; align-items: center; gap: 8px}
+.button {border-radius: 7px; padding: 8px 13px; min-height: 44px; border: 1px solid transparent; font-weight: 720; line-height: 1.25; transition: background .15s ease}
+.primary {background: var(--green); color: white}
+.primary:enabled:hover {background: #246457}
+.outline {border-color: #a6b4a8; background: #fffefa; color: var(--ink)}
+.quiet {background: transparent; color: var(--green); text-decoration: underline; text-underline-offset: .2em}
+.outline:enabled:hover, .quiet:enabled:hover {background: #edf0e0}
+.status {min-height: 1.5em; font-size: .89rem; margin-top: .45rem}
+.status[data-error] {color: #802f1b}
+.facts {border-top: 1px solid var(--border); padding-top: 15px; margin-top: 7px}
+.fields {display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; margin-bottom: 14px}
+.fields label:first-child {grid-column: 1 / -1; max-width: 210px}
+.result {background: var(--forest); border-color: var(--forest); color: #fbfff3}
+.result .eyebrow {color: var(--pale)}
+.result .step {background: var(--pale); color: var(--ink)}
+.result :focus-visible {outline-color: var(--pale)}
+.recommendation h2 {font: 550 clamp(1.75rem, 4vw, 3rem)/1.13 var(--serif); letter-spacing: -.03em; margin-bottom: 12px; max-width: 19ch}
+:lang(ml) .recommendation h2 {letter-spacing: normal; max-width: 24ch}
+.recommendation p {max-width: 47ch; color: #e8f1e3}
+#parallel {font-size: .9rem; margin-top: .65rem; padding-left: .65rem; border-left: 2px solid var(--pale)}
+.summary {display: grid; gap: 4px; margin-top: 15px; border-block: 1px solid #567d70; padding: 12px 0; font-size: .91rem}
+.summary div {display: grid; grid-template-columns: 1fr minmax(0, 1.2fr); gap: 10px}
+.summary dt {color: #daeae1}
+.summary dd {font-weight: 680; margin: 0; overflow-wrap: anywhere}
+.source-link {display: inline-block; color: var(--pale); margin-top: 14px; font-size: .88rem; font-weight: 720}
+.plan-actions {margin-top: 16px}
+.light {background: var(--pale); color: var(--forest)}
+.on-dark {background: transparent; border-color: #739384; color: white}
+.restore {margin-top: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start}
+.restore h2, .pdf h2 {margin-bottom: 5px}
+.pdf {margin-top: 15px; scroll-margin-top: 16px}
+.pdf-intro {display: flex; align-items: start; gap: 12px; margin-bottom: 16px}
+.doc-icon {border-radius: .5rem; color: var(--green); background: #edf0e0; padding: .7rem .49rem; font-weight: 850; font-size: .8rem}
+.file-label {margin-bottom: 5px}
+input[type=file] {display: block; max-width: 100%; min-height: 44px}
+input[type=file]::file-selector-button {font: inherit; min-height: 44px; padding: 6px 12px; border: 1px solid #a6b4a8; border-radius: 7px; background: #edf0e0; color: var(--ink); cursor: pointer}
+#pdf-pages {list-style: none; margin: 8px 0 12px; padding: 0; max-width: 740px}
+#pdf-pages li {border-bottom: 1px solid #dddccf; padding: .35rem 0; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center}
+#pdf-pages label {display: flex; align-items: center; gap: 8px; min-height: 44px}
+#pdf-pages input {width: 18px; height: 18px}
+#pdf-pages .button {padding-inline: 10px; font-size: .84rem}
+.footer {display: flex; justify-content: space-between; gap: 15px; padding-block: 20px 30px; font-size: .85rem; color: var(--muted)}
+.footer .row {gap: 12px}
+@media (max-width: 820px) {
+  .workspace {grid-template-columns: 1fr}
+  .restore {grid-template-columns: 1fr; gap: 10px}
+  .hero {grid-template-columns: 1fr; gap: 14px}
+  .hero-aside {display: none}
+}
+@media (max-width: 490px) {
+  .shell {width: calc(100% - 26px)}
+  .header-row {grid-template-columns: 1fr auto; gap: 1px 8px; padding-top: 8px}
+  .header-row nav {grid-column: 1 / -1; grid-row: 2}
+  .header-row nav a {padding: .42rem 0}
+  .header-row > button {grid-column: 2; grid-row: 1}
+  .fields {grid-template-columns: 1fr}
+  .footer {flex-direction: column}
+}
+@media (prefers-reduced-motion: reduce) {.button {transition: none}}
+@media print {
+  :root {background: white}
+  .intake, .restore, .pdf, .footer, .site-header, .hero, .plan-actions, .status, .skip {display: none}
+  .shell {width: auto}
+  .workspace {display: block}
+  .result {color: black; background: white; border-color: #666}
+  .result :is(p, a, dt) {color: black}
+}

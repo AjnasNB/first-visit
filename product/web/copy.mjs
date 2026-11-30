@@ -1,0 +1,115 @@
+import { sources } from './plan.mjs';
+
+export const ml = {
+  skip: 'പ്ലാനറിലേക്ക് പോകുക', navPlanner: 'പ്ലാനർ', navPdf: 'PDF എഡിറ്റർ',
+  topic: 'കേരളത്തിലെ സ്കോളർഷിപ്പുകൾ', title: 'ഇനി എന്ത് ചെയ്യണം?',
+  intro: 'കൈവശമുള്ള രേഖകളും ബാക്കിയുള്ള സമയവും പറഞ്ഞോ ടൈപ്പ് ചെയ്തോ നൽകുക. ആദ്യം ചെയ്യേണ്ട കാര്യം First Visit കാണിക്കും.',
+  routeTitle: 'ഈ പ്ലാൻ പരിഗണിക്കുന്ന സ്കോളർഷിപ്പിന് വേണ്ട രേഖകൾ',
+  routeCertificate: 'വരുമാന സർട്ടിഫിക്കറ്റ്', routeCollege: 'കോളേജിൽ നിന്നുള്ള കത്ത്',
+  update: 'രേഖകളുടെ സ്ഥിതി പറയുക', updateLabel: 'മലയാളത്തിലോ ഇംഗ്ലീഷിലോ എഴുതുക അല്ലെങ്കിൽ പറയുക',
+  voiceHint: 'ഈ ഫീൽഡ് തിരഞ്ഞെടുത്ത് Wispr Flow ഷോർട്ട്കട്ട് ഉപയോഗിക്കുക. ബാക്കിയുള്ള ദിവസങ്ങളും രേഖകളുടെ സ്ഥിതിയും മാത്രം പറയുക.',
+  flowHelp: 'Wispr Flow സജ്ജീകരിക്കുക', review: 'വിവരങ്ങൾ പരിശോധിക്കുക', trySample: 'ഉദാഹരണം കാണുക',
+  followSample: 'തുടർ ഉദാഹരണം', confirm: 'വിവരങ്ങൾ സ്ഥിരീകരിക്കുക', days: 'ബാക്കിയുള്ള പ്രവൃത്തി ദിവസങ്ങൾ',
+  certificate: 'വരുമാന സർട്ടിഫിക്കറ്റ്', college: 'കോളേജിൽ നിന്നുള്ള കത്ത്', checked: 'അവസാനം പരിശോധിച്ചത്',
+  unknown: 'ഉറപ്പില്ല', absent: 'സർട്ടിഫിക്കറ്റ് വേണം', unverified: 'കൈവശമുണ്ട്, സ്വീകരിക്കുമോ എന്ന് ഉറപ്പില്ല',
+  accepted: 'സ്വീകരിക്കുമെന്ന് കോളേജ് സ്ഥിരീകരിച്ചു', unusable: 'കാലാവധി കഴിഞ്ഞു അല്ലെങ്കിൽ സ്വീകരിക്കില്ല',
+  pending: 'ലഭിച്ചിട്ടില്ല', ready: 'കൈവശമുണ്ട്', calculate: 'പ്ലാൻ പുതുക്കുക', next: 'അടുത്ത നടപടി',
+  print: 'പ്ലാൻ പ്രിന്റ് ചെയ്യുക', clear: 'ഈ ഉപകരണത്തിലെ പകർപ്പ് നീക്കുക',
+  cloudTitle: 'സ്വകാര്യ ബാക്കപ്പ് സൂക്ഷിക്കുക',
+  cloudAbout: 'സ്ഥിരീകരിച്ച നാല് വിവരങ്ങൾ 30 ദിവസം വരെ സൂക്ഷിക്കാം. ഇതേ ബ്രൗസറിൽ തിരിച്ചെടുക്കാം. പറഞ്ഞ കാര്യങ്ങളുടെ പകർപ്പും PDF ഫയലുകളും ബാക്കപ്പിൽ ഉണ്ടാകില്ല.',
+  backup: 'ബാക്കപ്പ് ചെയ്യുക', restore: 'ബാക്കപ്പ് തിരിച്ചെടുക്കുക', remove: 'ബാക്കപ്പ് നീക്കുക',
+  pdfTitle: 'PDF തയ്യാറാക്കുക', pdfDesc: 'PDF പേജുകൾ ക്രമീകരിക്കുക, തിരിക്കുക അല്ലെങ്കിൽ ഒഴിവാക്കുക. ഫയൽ ഈ ബ്രൗസറിൽ തന്നെ തുടരും.',
+  choosePdf: 'ഒരു PDF തിരഞ്ഞെടുക്കുക', pdfLimit: 'പരമാവധി 25 MB, 100 പേജുകൾ. സ്കാൻ ചെയ്ത രേഖകൾക്ക് പുതിയ പകർപ്പ് ഉപയോഗിക്കുക. ഒപ്പിട്ട PDF ഫയലുകളും പൂരിപ്പിക്കാവുന്ന ഫോമുകളും യഥാർത്ഥ രൂപത്തിൽ സൂക്ഷിക്കുക.',
+  exportPdf: 'എഡിറ്റ് ചെയ്ത PDF ഡൗൺലോഡ് ചെയ്യുക',
+  disclaimer: 'ഇത് ഒരു സ്വതന്ത്ര ടൂളാണ്. നിലവിലെ സ്കോളർഷിപ്പ് അറിയിപ്പ് പരിശോധിച്ച് ഔദ്യോഗിക പോർട്ടലിൽ അപേക്ഷിക്കുക.',
+  sourceScholarship: 'e-Grantz സംശയോത്തരങ്ങൾ', sourceCertificate: 'കേരള e-District സംശയോത്തരങ്ങൾ',
+};
+
+export const messages = {
+  en: {
+    recognized: 'Check the suggested facts below, then update your plan.',
+    empty: 'Use short sentences or fill the fields below.',
+    conflict: 'Some values conflict. Review and correct the fields before saving.',
+    invalid: 'Enter a valid number of working days.',
+    saved: 'Plan saved in this browser.', localError: 'Plan updated. This browser blocked local saving.',
+    cleared: 'Device copy cleared.',
+    network: 'Backup is unavailable right now. Your device copy remains available.',
+    stale: 'The backup changed or expired. Restore it before updating.',
+    noBackup: 'There is no backup for this browser.', backedUp: 'Private backup saved for 30 days.',
+    restored: 'Backup restored into this plan.', deleted: 'The backup was removed.',
+    pdfRead: 'Reading the PDF locally…', pdfError: 'Choose an unencrypted PDF up to 25 MB and 100 pages.',
+    pdfEdit: 'Keep the pages you want, then adjust their order or rotation.',
+    pdfExportError: 'Could not create the edited copy. Try reopening the original PDF.',
+    pdfDone: 'Edited PDF downloaded.', page: 'Page', up: 'Move up', down: 'Move down', rotate: 'Rotate 90°',
+    parallel: 'If the college letter is pending, request it in parallel.',
+  },
+  ml: {
+    recognized: 'താഴെയുള്ള വിവരങ്ങൾ പരിശോധിച്ച ശേഷം പ്ലാൻ പുതുക്കുക.',
+    empty: 'ചെറിയ വാക്യങ്ങൾ ഉപയോഗിക്കുക അല്ലെങ്കിൽ താഴെയുള്ള ഫീൽഡുകൾ പൂരിപ്പിക്കുക.',
+    conflict: 'ചില വിവരങ്ങൾ തമ്മിൽ പൊരുത്തപ്പെടുന്നില്ല. പരിശോധിച്ച് തിരുത്തുക.',
+    invalid: 'പ്രവൃത്തി ദിവസങ്ങളുടെ ശരിയായ എണ്ണം നൽകുക.',
+    saved: 'പ്ലാൻ ഈ ബ്രൗസറിൽ സൂക്ഷിച്ചു.', localError: 'പ്ലാൻ പുതുക്കി. ഈ ബ്രൗസറിൽ സൂക്ഷിക്കാൻ കഴിഞ്ഞില്ല.',
+    cleared: 'ഉപകരണത്തിലെ പകർപ്പ് നീക്കി.',
+    network: 'ഇപ്പോൾ ബാക്കപ്പ് ലഭ്യമല്ല. ഉപകരണത്തിലെ പകർപ്പ് ഉപയോഗിക്കാം.',
+    stale: 'ബാക്കപ്പ് മാറി അല്ലെങ്കിൽ കാലാവധി കഴിഞ്ഞു. പുതുക്കുന്നതിന് മുമ്പ് തിരിച്ചെടുക്കുക.',
+    noBackup: 'ഈ ബ്രൗസറിൽ ബാക്കപ്പ് ഇല്ല.', backedUp: 'സ്വകാര്യ ബാക്കപ്പ് 30 ദിവസത്തേക്ക് സൂക്ഷിച്ചു.',
+    restored: 'ബാക്കപ്പ് പ്ലാനിലേക്ക് തിരിച്ചെടുത്തു.', deleted: 'ബാക്കപ്പ് നീക്കി.',
+    pdfRead: 'PDF ഈ ബ്രൗസറിൽ വായിക്കുന്നു…', pdfError: '25 MB, 100 പേജ് പരിധിയിലുള്ള പാസ്‌വേഡ് ഇല്ലാത്ത PDF തിരഞ്ഞെടുക്കുക.',
+    pdfEdit: 'ആവശ്യമുള്ള പേജുകൾ തിരഞ്ഞെടുത്ത് ക്രമവും ദിശയും മാറ്റുക.',
+    pdfExportError: 'പകർപ്പ് തയ്യാറാക്കാൻ കഴിഞ്ഞില്ല. യഥാർത്ഥ PDF വീണ്ടും തുറക്കുക.',
+    pdfDone: 'എഡിറ്റ് ചെയ്ത PDF ഡൗൺലോഡ് ചെയ്തു.', page: 'പേജ്', up: 'മുകളിലേക്ക്', down: 'താഴേക്ക്', rotate: '90° തിരിക്കുക',
+    parallel: 'കോളേജ് കത്ത് ലഭിച്ചിട്ടില്ലെങ്കിൽ അതും ആവശ്യപ്പെടുക.',
+  },
+};
+
+export const actions = {
+  'check-deadline': {
+    en: ['Confirm the scholarship deadline', 'Check the current notice or ask your college. Enter the remaining working days so the planner can compare your options.'],
+    ml: ['സ്കോളർഷിപ്പ് അവസാന തീയതി ഉറപ്പാക്കുക', 'നിലവിലെ അറിയിപ്പ് പരിശോധിക്കുകയോ കോളേജിൽ ചോദിക്കുകയോ ചെയ്യുക. ബാക്കിയുള്ള പ്രവൃത്തി ദിവസങ്ങൾ നൽകുക.'],
+    source: 'scholarship',
+  },
+  refresh: {
+    en: ['Refresh the days remaining', 'This plan was last checked on an earlier day. Update your working days before relying on the recommendation.'],
+    ml: ['ബാക്കിയുള്ള ദിവസങ്ങൾ പുതുക്കുക', 'ഈ പ്ലാൻ നേരത്തേ പരിശോധിച്ചതാണ്. ശുപാർശ ഉപയോഗിക്കുന്നതിന് മുമ്പ് പ്രവൃത്തി ദിവസങ്ങളുടെ എണ്ണം പുതുക്കുക.'],
+    source: 'scholarship',
+  },
+  verify: {
+    en: ['Check the existing certificate first', 'If you already have a certificate, check its issue date and confirm that this scholarship accepts it. Kerala e-District lists a general validity of one year.'],
+    ml: ['കൈവശമുള്ള സർട്ടിഫിക്കറ്റ് ആദ്യം പരിശോധിക്കുക', 'നൽകിയ തീയതിയും ഈ സ്കോളർഷിപ്പിന് അത് സ്വീകരിക്കുമോ എന്നും പരിശോധിക്കുക. കേരള e-District പ്രകാരം പൊതുവായ കാലാവധി ഒരു വർഷമാണ്.'],
+    source: 'certificate',
+  },
+  contact: {
+    en: ['Ask the college about deadline options', 'A fresh income certificate has a published issuance window of up to six working days. Ask the institution what options are available before spending time on a trip.'],
+    ml: ['സമയപരിധിയെക്കുറിച്ച് കോളേജിൽ ചോദിക്കുക', 'പുതിയ വരുമാന സർട്ടിഫിക്കറ്റ് നൽകാൻ ആറു പ്രവൃത്തി ദിവസം വരെ വേണ്ടിവരാം. യാത്രയ്ക്ക് മുമ്പ് ലഭ്യമായ മാർഗങ്ങൾ കോളേജിൽ ചോദിക്കുക.'],
+    source: 'certificate',
+  },
+  deadline: {
+    en: ['Contact the institution today', 'This plan shows zero working days left. Confirm the cutoff time and ask what options remain.'],
+    ml: ['ഇന്ന് തന്നെ കോളേജുമായി ബന്ധപ്പെടുക', 'പ്രവൃത്തി ദിവസങ്ങൾ ബാക്കിയില്ല. കൃത്യമായ അവസാന സമയവും ലഭ്യമായ മാർഗങ്ങളും ചോദിക്കുക.'],
+    source: 'scholarship',
+  },
+  request: {
+    en: ['Start the income certificate request', 'The published window is up to six working days. Start the request and prepare the college letter at the same time.'],
+    ml: ['വരുമാന സർട്ടിഫിക്കറ്റിന് അപേക്ഷിക്കുക', 'ആറു പ്രവൃത്തി ദിവസം വരെ വേണ്ടിവരാം. അപേക്ഷയോടൊപ്പം കോളേജ് കത്തും തയ്യാറാക്കുക.'],
+    source: 'certificate',
+  },
+  college: {
+    en: ['Request the college letter', 'You confirmed the income certificate is accepted. Ask the college for the letter required by this scholarship.'],
+    ml: ['കോളേജിൽ നിന്നുള്ള കത്ത് ആവശ്യപ്പെടുക', 'വരുമാന സർട്ടിഫിക്കറ്റ് സ്വീകരിക്കുമെന്ന് നിങ്ങൾ സ്ഥിരീകരിച്ചു. സ്കോളർഷിപ്പിന് വേണ്ട കത്ത് കോളേജിൽ നിന്ന് ആവശ്യപ്പെടുക.'],
+    source: 'example',
+  },
+  review: {
+    en: ['Review the e-Grantz application', 'Both documents in this plan are ready. Compare them with the current scholarship’s full list before filing through e-Grantz.'],
+    ml: ['e-Grantz അപേക്ഷ പരിശോധിക്കുക', 'ഈ പ്ലാനിലെ രണ്ട് രേഖകളും തയ്യാറാണ്. അപേക്ഷിക്കുന്നതിന് മുമ്പ് സ്കോളർഷിപ്പിന്റെ പൂർണ്ണ രേഖാപട്ടിക പരിശോധിക്കുക.'],
+    source: 'scholarship',
+  },
+};
+
+export function sourceFor(key, language) {
+  const titles = {
+    certificate: ['Kerala e-District FAQ', ml.sourceCertificate],
+    scholarship: ['e-Grantz FAQ', ml.sourceScholarship],
+    example: ['Example e-Grantz circular', 'e-Grantz മാതൃകാ സർക്കുലർ'],
+  };
+  return { url: sources[key], title: titles[key][language === 'ml' ? 1 : 0] };
+}

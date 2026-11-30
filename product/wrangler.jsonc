@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "first-visit-product",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-29",
+  "upload_source_maps": true,
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{"pattern": "firstvisit.ajnasnb.com", "custom_domain": true}],
+  "assets": {"directory": "./dist", "binding": "ASSETS", "run_worker_first": true},
+  "d1_databases": [
+    {"binding": "PLANS", "database_name": "first-visit-plans", "database_id": "d3cd0077-1067-4039-9a1c-fb6a5eef2e45"}
+  ],
+  "ratelimits": [{"name": "SAVE_LIMIT", "namespace_id": "317641", "simple": {"limit": 30, "period": 60}}],
+  "triggers": {"crons": ["17 22 * * *"]},
+  "observability": {"enabled": true, "head_sampling_rate": 0.1}
+}

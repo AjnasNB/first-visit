@@ -1,5 +1,13 @@
 # First Visit
 
+## Product release
+
+The [First Visit product](https://firstvisit.ajnasnb.com/) adds a bilingual interface, editable plans with private same-browser backup, and a PDF page editor. [Open the product setup guide](product/README.md).
+
+Scaler's verified Round 2 build is the [submitted snapshot](https://github.com/AjnasNB/first-visit/tree/274e22edda7c125205c4c1085be1cf40740ae628) and its [demo](https://ajnasnb.github.io/first-visit/). This product release was developed after that entry was submitted.
+
+## Round 2 prototype
+
 First Visit helps Kerala scholarship applicants decide what to do today. It compares confirmed document readiness and the time left with Kerala e-District’s published income-certificate issuance window. The original Malayalam Akshaya visit checklist remains available from the header.
 
 ## Run locally
