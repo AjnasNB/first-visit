@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readUpdate } from './web/dictation.mjs';
+import { readDayEntry, readUpdate } from './web/dictation.mjs';
 
 test('Malayalam script, local digits, and formatted labels converge on the same facts', () => {
   const expected = { facts: { days: 4, certificate: 'unverified', college: 'pending' }, conflicts: [] };
@@ -46,4 +46,33 @@ test('no, not ready, and uncertainty never imply acceptance or readiness', () =>
   for (const [phrase, facts] of cases) assert.deepEqual(readUpdate(phrase), { facts, conflicts: [] }, phrase);
   assert.deepEqual(readUpdate('I have both the income certificate and college letter.'), { facts: {}, conflicts: ['certificate', 'college'] });
   assert.deepEqual(readUpdate('College letter ready. College letter pending.'), { facts: {}, conflicts: ['college'] });
+});
+
+test('requests and conditional wording cannot be mistaken for completed documents', () => {
+  const cases = [
+    ['I have to get my college letter.', { college: 'pending' }],
+    ['I still need to request the income certificate.', { certificate: 'absent' }],
+    ['If the college accepts my income certificate, I can apply.', { certificate: 'unknown' }],
+    ['കോളേജ് കത്ത് കിട്ടണം.', { college: 'pending' }],
+    ['Income certificate ready. I also need to email it.', { certificate: 'unverified' }],
+  ];
+  for (const [phrase, facts] of cases) assert.deepEqual(readUpdate(phrase), { facts, conflicts: [] }, phrase);
+});
+
+test('questions and uncertainty about deadlines stay in the review flow', () => {
+  for (const phrase of ['Do I have 4 working days?', '4 working days?', 'Working days left: 4 maybe']) {
+    assert.deepEqual(readUpdate(phrase), { facts: {}, conflicts: ['days'] }, phrase);
+  }
+  assert.deepEqual(readUpdate('Does the college accept the income certificate?'), {
+    facts: { certificate: 'unknown' }, conflicts: [],
+  });
+});
+
+test('manual correction accepts Malayalam digits while rejecting estimates and invalid counts', () => {
+  for (const [input, value] of [['൦', 0], [' ൧൨ ', 12], ['３６６', 366], ['0', 0], ['366', 366]]) {
+    assert.equal(readDayEntry(input), value, input);
+  }
+  for (const input of ['', '൩൬൭', '367', '-4', '3.5', '3–4', '4 days', '4e1', 'four']) {
+    assert.equal(readDayEntry(input), null, input);
+  }
 });

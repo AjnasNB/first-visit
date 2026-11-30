@@ -142,6 +142,8 @@ export default {
     const asset = await env.ASSETS.fetch(request);
     const response = new Response(asset.body, asset);
     for (const [key, value] of Object.entries(protections)) response.headers.set(key, value);
+    const language = { '/': 'en', '/ml': 'ml' }[url.pathname];
+    if (language && (asset.ok || asset.status === 304)) response.headers.set('Content-Language', language);
     return response;
   },
   async scheduled(controller, env) {

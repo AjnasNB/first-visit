@@ -1,12 +1,13 @@
 import './planner.js';
-import { createPlanEngine, today } from './plan.mjs';
-import { actions, messages, ml, sourceFor } from './copy.mjs';
+import { createPlanEngine, nextDayDelay, today } from './plan.mjs';
+import { actions, en, messages, ml, samples, sourceFor } from './copy.mjs';
 import { setupPdfEditor } from './pdf-editor.mjs';
-import { readUpdate } from './dictation.mjs';
+import { readDayEntry, readUpdate } from './dictation.mjs';
 
 const el = id => document.getElementById(id);
-const localized = [...document.querySelectorAll('[data-text]')].map(node => [node, node.dataset.text, node.textContent]);
-const sampleGroup = document.querySelector('[data-label="samplesLabel"]');
+const localized = document.querySelectorAll('[data-text]');
+const localizedLabels = document.querySelectorAll('[data-label]');
+const pageCopy = { en, ml };
 const transcript = el('transcript');
 const planner = globalThis.FirstVisitPlanner;
 const { readPlan, recommend } = createPlanEngine(planner);
@@ -15,10 +16,6 @@ const versionKey = 'first-visit-product-backup-version';
 const langKey = 'first-visit-product-language';
 const defaults = planner.initial;
 const controls = { days: el('days'), certificate: el('certificate'), college: el('college') };
-const samples = [
-  'നാല് പ്രവൃത്തി ദിവസങ്ങൾ ബാക്കി. പഴയ വരുമാന സർട്ടിഫിക്കറ്റ് ഉണ്ട്. കോളേജ് കത്ത് കിട്ടിയിട്ടില്ല.',
-  'വരുമാന സർട്ടിഫിക്കറ്റ് കോളേജ് സ്വീകരിക്കും. കോളേജ് കത്ത് കിട്ടിയിട്ടില്ല.',
-];
 function readLocal(key) {
   try { return localStorage.getItem(key); } catch { return null; }
 }
@@ -34,10 +31,11 @@ function writeLocal(key, value) {
 let plan;
 try { plan = readPlan(JSON.parse(readLocal(planKey))); } catch { plan = null; }
 let version = readLocal(versionKey);
-let language = readLocal(langKey) === 'ml' ? 'ml' : 'en';
+let language = document.documentElement.lang === 'ml' || readLocal(langKey) === 'ml' ? 'ml' : 'en';
 let pending = false;
 let backupConflict = false;
 let renderedDay;
+let dayTimer;
 let daysCheckedOn = null;
 let reviewedText = '';
 let sampleMode = false;
@@ -61,9 +59,9 @@ function applyFacts(facts) {
   if (Object.hasOwn(facts, 'days')) daysCheckedOn = facts.days === null ? null : facts.checkedOn ?? today();
 }
 
-function flagField(key) {
+function flagField(key, { clear = true } = {}) {
   unresolved.add(key);
-  controls[key].value = '';
+  if (clear) controls[key].value = '';
   controls[key].setAttribute('aria-invalid', 'true');
   el(`${key}-note`).hidden = false;
 }
@@ -82,6 +80,15 @@ function showTranscriptActions() {
   el('follow-demo').disabled = hasText && !sampleMode;
 }
 
+function renderDraftStatus() {
+  const newTranscript = transcript.value.trim() && transcript.value !== reviewedText;
+  const changed = plan && plan.checkedOn === renderedDay && (newTranscript ||
+    readDayEntry(controls.days.value) !== plan.days ||
+    controls.certificate.value !== plan.certificate || controls.college.value !== plan.college);
+  el('draft-note').hidden = !changed;
+  el('result-label').textContent = pageCopy[language][changed ? 'savedPlan' : 'next'];
+}
+
 function render() {
   const now = new Date();
   renderedDay = today(now);
@@ -91,7 +98,9 @@ function render() {
   const source = sourceFor(words.source, language);
   el('official').href = source.url;
   el('official').textContent = source.title;
-  const parallel = plan && plan.college !== 'ready' && (result.action === 'contact' || (result.action === 'verify' && plan.days <= 6));
+  const checkingCertificate = ['verify', 'check-certificate'].includes(result.action);
+  const parallel = plan && plan.college !== 'ready' &&
+    (result.action === 'contact' || (checkingCertificate && plan.days <= planner.certificateWindow));
   el('parallel').hidden = !parallel;
   el('parallel').textContent = parallel ? messages[language].parallel : '';
   el('summary').hidden = !plan;
@@ -103,28 +112,38 @@ function render() {
       dateStyle: 'medium', timeZone: 'UTC',
     }).format(new Date(plan.checkedOn));
   }
-  el('print').disabled = !plan;
-  el('clear-local').disabled = !plan;
+  el('plan-actions').hidden = !plan;
   el('backup').disabled = pending || !plan || backupConflict;
   el('replace-backup').hidden = !backupConflict || !plan;
   el('replace-backup').disabled = pending;
   el('restore').disabled = pending;
   el('remove-backup').disabled = pending;
+  renderDraftStatus();
 }
 
 function updateLanguage() {
   document.documentElement.lang = language;
   el('language').lang = language === 'en' ? 'ml' : 'en';
   el('language').textContent = language === 'en' ? 'മലയാളം' : 'English';
-  for (const [node, key, english] of localized) {
-    node.textContent = language === 'ml' ? ml[key] || english : english;
+  const words = pageCopy[language];
+  document.title = words.pageTitle;
+  for (const node of localized) {
+    const label = words[node.dataset.text];
+    if (node.textContent !== label) node.textContent = label;
   }
-  sampleGroup.setAttribute('aria-label', language === 'ml' ? ml.samplesLabel : 'Fictional examples');
+  for (const node of localizedLabels) node.setAttribute('aria-label', words[node.dataset.label]);
+  const homePath = language === 'ml' ? './ml' : './';
+  el('home').href = homePath;
+  const target = new URL(homePath, location.href);
+  target.search = location.search;
+  target.hash = location.hash;
+  if (target.href !== location.href) history.replaceState(history.state, '', target);
+  writeLocal(langKey, language);
   for (const id of ['voice-status', 'plan-status', 'cloud-status', 'pdf-status']) {
     const node = el(id);
     if (node.dataset.message) node.textContent = messages[language][node.dataset.message] || '';
   }
-  transcript.placeholder = language === 'ml' ? samples[0] : 'Four working days left. I have an old income certificate. College letter pending.';
+  transcript.placeholder = samples[language][0];
   render();
   pdf.refresh();
 }
@@ -142,6 +161,9 @@ function extract() {
   for (const key of conflicts) flagField(key);
   const key = unresolved.size ? 'conflict' : hasFacts ? 'recognized' : 'empty';
   status('voice-status', key, unresolved.size > 0);
+  renderDraftStatus();
+  if (unresolved.size) controls[unresolved.values().next().value].focus();
+  else el('confirm-title').focus();
 }
 
 function clearTranscript() {
@@ -226,22 +248,28 @@ transcript.addEventListener('input', () => {
   showTranscriptActions();
   if (transcript.value.trim() && transcript.value !== reviewedText) status('voice-status', 'readyToReview');
   else status('voice-status', unresolved.size ? 'conflict' : '', unresolved.size > 0);
+  renderDraftStatus();
 });
 el('clear-transcript').addEventListener('click', () => {
   clearTranscript();
+  renderDraftStatus();
   transcript.focus();
 });
 for (const [id, index] of [['sample', 0], ['follow-demo', 1]]) {
   el(id).addEventListener('click', () => {
     sampleMode = true;
-    transcript.value = samples[index];
+    transcript.value = samples[language][index];
     showTranscriptActions();
     extract();
   });
 }
 for (const [name, control] of Object.entries(controls)) {
   control.addEventListener('input', () => {
-    if (name === 'days') daysCheckedOn = today();
+    renderDraftStatus();
+    if (name === 'days') {
+      daysCheckedOn = today();
+      if (readDayEntry(control.value) === null) return;
+    }
     if (control.validity.valid) resolveField(name);
     if (!unresolved.size && el('voice-status').dataset.message === 'conflict') status('voice-status', 'recognized');
   });
@@ -254,12 +282,18 @@ el('facts').addEventListener('submit', event => {
     return;
   }
   refreshDay();
+  const days = readDayEntry(controls.days.value);
+  if (days === null) {
+    flagField('days', { clear: false });
+    controls.days.focus();
+    return;
+  }
   if (unresolved.size) {
     controls[unresolved.values().next().value].reportValidity();
     return;
   }
   const checked = readPlan({
-    days: controls.days.valueAsNumber, certificate: controls.certificate.value,
+    days, certificate: controls.certificate.value,
     college: controls.college.value, checkedOn: today(),
   });
   if (!checked) {
@@ -272,7 +306,6 @@ el('facts').addEventListener('submit', event => {
 });
 el('language').addEventListener('click', () => {
   language = language === 'en' ? 'ml' : 'en';
-  writeLocal(langKey, language);
   updateLanguage();
 });
 function refreshDay() {
@@ -280,10 +313,15 @@ function refreshDay() {
   if (controls.days.value && daysCheckedOn !== current) flagField('days');
   if (plan && renderedDay !== current) render();
 }
+function watchDay() {
+  clearTimeout(dayTimer);
+  refreshDay();
+  dayTimer = setTimeout(watchDay, nextDayDelay());
+}
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) refreshDay();
+  if (!document.hidden) watchDay();
 });
-window.addEventListener('pageshow', refreshDay);
+window.addEventListener('pageshow', watchDay);
 el('print').addEventListener('click', () => {
   refreshDay();
   window.print();
@@ -295,6 +333,7 @@ el('clear-local').addEventListener('click', () => {
   clearTranscript();
   status('plan-status', 'cleared');
   render();
+  transcript.focus();
 });
 for (const [button, verb] of [['backup', 'backup'], ['replace-backup', 'replace'], ['restore', 'restore'], ['remove-backup', 'remove']]) {
   el(button).addEventListener('click', () => backupRequest(verb));
@@ -302,5 +341,5 @@ for (const [button, verb] of [['backup', 'backup'], ['replace-backup', 'replace'
 const pdf = setupPdfEditor(el, (key, error) => status('pdf-status', key, error), key => messages[language][key]);
 applyFacts(plan || defaults);
 updateLanguage();
-refreshDay();
+watchDay();
 showTranscriptActions();

@@ -1,8 +1,7 @@
 export const sources = {
   certificate: 'https://edistrict.kerala.gov.in/generalService.htm?event=faq',
   scholarship: 'https://egrantz.kerala.gov.in/Registration/get_allfaqs/',
-  example: 'https://egrantz.kerala.gov.in/egrantz_uploads/b7195b613dbb45e8c959460f864ef71c.pdf',
-  flow: 'https://docs.wisprflow.ai/articles/3152211871-setup-guide',
+  notices: 'https://egrantz.kerala.gov.in/#scholarships',
 };
 const indiaDate = new Intl.DateTimeFormat('en-CA', {
   year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Kolkata',
@@ -11,6 +10,11 @@ const indiaDate = new Intl.DateTimeFormat('en-CA', {
 export function today(now = new Date()) {
   const parts = Object.fromEntries(indiaDate.formatToParts(now).map(({ type, value }) => [type, value]));
   return [parts.year, parts.month, parts.day].join('-');
+}
+
+export function nextDayDelay(now = new Date()) {
+  const midnight = new Date(`${today(now)}T00:00:00+05:30`);
+  return midnight.getTime() + 86_400_000 - now.getTime();
 }
 
 export function createPlanEngine(planner) {
@@ -35,7 +39,10 @@ export function createPlanEngine(planner) {
     if (plan.days === 0 && plan.certificate === 'accepted' && plan.college === 'ready') {
       return { action: 'submit-today', risk: 'deadline' };
     }
-    return planner.nextAction(plan);
+    const result = planner.nextAction(plan);
+    if (result.action === 'verify' && plan.certificate === 'unknown') return { ...result, action: 'check-certificate' };
+    if (result.action === 'college' && plan.college === 'unknown') return { ...result, action: 'check-letter' };
+    return result;
   }
   return { readPlan, recommend };
 }

@@ -1,136 +1,138 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{language}}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#124339">
-  <meta name="description" content="First Visit helps Kerala students plan their next scholarship step using Malayalam or English, and prepare PDF attachments privately.">
-  <link rel="canonical" href="https://firstvisit.ajnasnb.com/">
+  <meta name="description" content="{{pageDescription}}">
+  <link rel="canonical" href="{{canonical}}">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./app.css">
   <script type="module" src="./app.mjs"></script>
-  <title>First Visit | Kerala scholarship planner</title>
+  <title>{{pageTitle}}</title>
+  <!-- language preload -->
 </head>
 <body>
-  <a class="skip" href="#planner" data-text="skip">Skip to the planner</a>
+  <a class="skip" href="#planner" data-text="skip">{{skip}}</a>
   <header class="site-header">
     <div class="shell header-row">
-      <a class="wordmark" href="./" aria-label="First Visit home"><span class="mark" aria-hidden="true">↱</span> First Visit</a>
-      <nav aria-label="Main">
-        <a href="#planner" data-text="navPlanner">Planner</a>
-        <a href="#pdf-editor" data-text="navPdf">PDF editor</a>
+      <a id="home" class="wordmark" href="{{homeUrl}}" aria-label="{{homeLabel}}" data-label="homeLabel"><span class="mark" aria-hidden="true">↱</span> First Visit</a>
+      <nav aria-label="{{mainLabel}}" data-label="mainLabel">
+        <a href="#planner" data-text="navPlanner">{{navPlanner}}</a>
+        <a href="#pdf-editor" data-text="navPdf">{{navPdf}}</a>
       </nav>
-      <button id="language" class="button outline" type="button" lang="ml">മലയാളം</button>
+      <button id="language" class="button outline" type="button" lang="{{toggleLanguage}}">{{toggleLabel}}</button>
     </div>
   </header>
   <main class="shell">
     <section class="hero" aria-labelledby="page-title">
-      <div>
-        <p class="eyebrow" data-text="topic">KERALA SCHOLARSHIPS</p>
-        <h1 id="page-title" data-text="title">Know what to do next.</h1>
-        <p class="hero-intro" data-text="intro">Speak or type what you have and how much time is left. First Visit shows which step to take first.</p>
-      </div>
-      <div class="hero-aside">
-        <p data-text="routeTitle">This planner covers a scholarship that needs both</p>
-        <span data-text="routeCertificate">Income certificate</span>
-        <span data-text="routeCollege">College letter</span>
-      </div>
+      <p class="eyebrow" data-text="topic">{{topic}}</p>
+      <h1 id="page-title" data-text="title">{{title}}</h1>
+      <p class="hero-intro" data-text="intro">{{intro}}</p>
     </section>
-    <noscript><p class="notice">Enable JavaScript to calculate your plan or edit a PDF.</p></noscript>
-    <div class="workspace" id="planner">
+    <noscript><p class="notice">{{noScript}}</p></noscript>
+    <div class="workspace" id="planner" tabindex="-1">
       <section class="intake card" aria-labelledby="intake-title">
         <div class="section-heading">
           <span aria-hidden="true" class="step">1</span>
-          <h2 id="intake-title" data-text="update">Tell us what’s ready</h2>
+          <h2 id="intake-title" data-text="update">{{update}}</h2>
         </div>
-        <label for="transcript" data-text="updateLabel">Your update in Malayalam or English</label>
-        <textarea id="transcript" rows="3" dir="auto" autocomplete="off" spellcheck="false" aria-describedby="voice-tip"></textarea>
-        <p id="voice-tip" class="muted" data-text="voiceHint">Keep the cursor in this box while Wispr Flow transcribes. Say how many working days are left and which documents are ready.</p>
+        <div class="intake-options">
+          <label for="transcript" data-text="updateLabel">{{updateLabel}}</label>
+          <a href="#days" data-text="manual">{{manual}}</a>
+        </div>
+        <textarea id="transcript" rows="3" dir="auto" autocomplete="off" spellcheck="false" placeholder="{{updateExample}}" aria-describedby="voice-tip"></textarea>
+        <p id="voice-tip" class="muted" data-text="voiceHint">{{voiceHint}}</p>
         <div class="row actions">
-          <button id="review" type="button" class="button outline" disabled data-text="review">Review update</button>
-          <button id="clear-transcript" type="button" class="button quiet" hidden data-text="clearTranscript">Clear transcript</button>
+          <button id="review" type="button" class="button outline" disabled data-text="review">{{review}}</button>
+          <button id="clear-transcript" type="button" class="button quiet" hidden data-text="clearTranscript">{{clearTranscript}}</button>
         </div>
         <details class="flow-guide">
-          <summary data-text="flowGuide">How to dictate with Wispr Flow</summary>
-          <p data-text="flowLanguage">For Malayalam, look for Malayalam in Wispr Flow’s language settings. This page’s language switch changes the interface.</p>
-          <p data-text="flowShortcut">Use your desktop shortcut, the Flow keyboard on iPhone, or the Flow Bubble on Android. Wait for the text to appear before reviewing it.</p>
-          <p data-text="flowPrivacy">Use document status only. Leave out names and ID numbers. Wispr Flow processes the audio. First Visit reads the inserted text in this page and does not save it.</p>
-          <p><a href="https://docs.wisprflow.ai/articles/6409258247-starting-your-first-dictation" data-text="flowHelp">Wispr Flow instructions</a> · <a href="https://docs.wisprflow.ai/articles/7971211038-fix-text-not-pasting-after-dictation" data-text="flowRecovery">If the transcript does not appear</a></p>
+          <summary data-text="flowGuide">{{flowGuide}}</summary>
+          <p data-text="flowLanguage">{{flowLanguage}}</p>
+          <p data-text="flowShortcut">{{flowShortcut}}</p>
+          <p data-text="flowDefaults">{{flowDefaults}}</p>
+          <p data-text="flowPrivacy">{{flowPrivacy}}</p>
+          <p><a href="https://docs.wisprflow.ai/articles/6409258247-starting-your-first-dictation" data-text="flowHelp">{{flowHelp}}</a> · <a href="https://docs.wisprflow.ai/articles/7971211038-fix-text-not-pasting-after-dictation" data-text="flowRecovery">{{flowRecovery}}</a></p>
         </details>
-        <div class="sample-actions row" aria-label="Fictional examples" data-label="samplesLabel">
-          <button id="sample" type="button" class="button quiet" data-text="trySample">Try a sample</button>
-          <button id="follow-demo" type="button" class="button quiet" data-text="followSample">Try a follow-up</button>
+        <div class="sample-actions row" role="group" aria-label="{{samplesLabel}}" data-label="samplesLabel">
+          <button id="sample" type="button" class="button quiet" data-text="trySample">{{trySample}}</button>
+          <button id="follow-demo" type="button" class="button quiet" data-text="followSample">{{followSample}}</button>
         </div>
         <p id="voice-status" class="status" role="status"></p>
 
-        <form id="facts" class="facts">
+        <form id="facts" class="facts" novalidate>
           <div class="section-heading">
             <span aria-hidden="true" class="step">2</span>
-            <h2 data-text="confirm">Confirm the facts</h2>
+            <h2 id="confirm-title" tabindex="-1" data-text="confirm">{{confirm}}</h2>
           </div>
           <div class="fields">
-            <label for="days"><span data-text="days">Working days left</span>
-              <input id="days" name="working-days" type="number" min="0" max="366" required inputmode="numeric" autocomplete="off" aria-describedby="days-note">
-              <span id="days-note" class="field-note" hidden data-text="daysNote">Confirm the exact number of working days.</span>
-            </label>
-            <label for="certificate"><span data-text="certificate">Income certificate</span>
+            <div class="field">
+              <label for="days" data-text="days">{{days}}</label>
+              <input id="days" name="working-days" type="text" required inputmode="numeric" autocomplete="off" aria-describedby="days-note">
+              <span id="days-note" class="field-note" hidden data-text="daysNote">{{daysNote}}</span>
+            </div>
+            <div class="field">
+              <label for="certificate" data-text="certificate">{{certificate}}</label>
               <select id="certificate" name="certificate" required aria-describedby="certificate-note">
-                <option value="unknown" data-text="unknown">Not sure</option>
-                <option value="absent" data-text="absent">I need a certificate</option>
-                <option value="unverified" data-text="unverified">Have it, acceptance unconfirmed</option>
-                <option value="accepted" data-text="accepted">College confirmed acceptance</option>
-                <option value="unusable" data-text="unusable">Expired or not accepted</option>
+                <option value="unknown" data-text="unknown">{{unknown}}</option>
+                <option value="absent" data-text="absent">{{absent}}</option>
+                <option value="unverified" data-text="unverified">{{unverified}}</option>
+                <option value="accepted" data-text="accepted">{{accepted}}</option>
+                <option value="unusable" data-text="unusable">{{unusable}}</option>
               </select>
-              <span id="certificate-note" class="field-note" hidden data-text="documentNote">Choose the current status, or select Not sure.</span>
-            </label>
-            <label for="college"><span data-text="college">College letter</span>
+              <span id="certificate-note" class="field-note" hidden data-text="documentNote">{{documentNote}}</span>
+            </div>
+            <div class="field">
+              <label for="college" data-text="college">{{college}}</label>
               <select id="college" name="college" required aria-describedby="college-note">
-                <option value="unknown" data-text="unknown">Not sure</option>
-                <option value="pending" data-text="pending">Still pending</option>
-                <option value="ready" data-text="ready">Ready</option>
+                <option value="unknown" data-text="unknown">{{unknown}}</option>
+                <option value="pending" data-text="pending">{{pending}}</option>
+                <option value="ready" data-text="ready">{{ready}}</option>
               </select>
-              <span id="college-note" class="field-note" hidden data-text="documentNote">Choose the current status, or select Not sure.</span>
-            </label>
+              <span id="college-note" class="field-note" hidden data-text="documentNote">{{documentNote}}</span>
+            </div>
           </div>
-          <button class="button primary" type="submit" data-text="calculate">Update my plan</button>
+          <button class="button primary" type="submit" data-text="calculate">{{calculate}}</button>
         </form>
       </section>
 
       <section class="result" aria-labelledby="next-title">
         <div class="section-heading">
           <span aria-hidden="true" class="step">3</span>
-          <p class="eyebrow" data-text="next">YOUR NEXT STEP</p>
+          <p id="result-label" class="eyebrow" data-text="next">{{next}}</p>
         </div>
+        <p id="draft-note" class="draft-note" hidden data-text="draftNote">{{draftNote}}</p>
         <div class="recommendation" aria-live="polite">
-          <h2 id="next-title" tabindex="-1">Confirm the scholarship deadline</h2>
-          <p id="next-reason"></p>
+          <h2 id="next-title" tabindex="-1">{{nextTitle}}</h2>
+          <p id="next-reason">{{nextReason}}</p>
           <p id="parallel" hidden></p>
         </div>
         <dl class="summary" id="summary" hidden>
-          <div><dt data-text="days">Working days left</dt><dd id="summary-days"></dd></div>
-          <div><dt data-text="certificate">Income certificate</dt><dd id="summary-cert"></dd></div>
-          <div><dt data-text="college">College letter</dt><dd id="summary-college"></dd></div>
-          <div><dt data-text="checked">Last checked</dt><dd id="summary-date"></dd></div>
+          <div><dt data-text="days">{{days}}</dt><dd id="summary-days"></dd></div>
+          <div><dt data-text="certificate">{{certificate}}</dt><dd id="summary-cert"></dd></div>
+          <div><dt data-text="college">{{college}}</dt><dd id="summary-college"></dd></div>
+          <div><dt data-text="checked">{{checked}}</dt><dd id="summary-date"></dd></div>
         </dl>
-        <a id="official" class="source-link" href="https://egrantz.kerala.gov.in/Registration/get_allfaqs/">e-Grantz FAQ</a>
-        <div class="row plan-actions">
-          <button id="print" class="button light" type="button" disabled data-text="print">Print plan</button>
-          <button id="clear-local" class="button on-dark" type="button" disabled data-text="clear">Clear device copy</button>
+        <a id="official" class="source-link" href="{{nextSourceUrl}}">{{nextSourceTitle}}</a>
+        <div class="row plan-actions" id="plan-actions" hidden>
+          <button id="print" class="button light" type="button" data-text="print">{{print}}</button>
+          <button id="clear-local" class="button on-dark" type="button" data-text="clear">{{clear}}</button>
         </div>
         <p id="plan-status" class="status" role="status"></p>
       </section>
     </div>
     <section class="card restore" aria-labelledby="cloud-title">
       <div>
-        <h2 id="cloud-title" data-text="cloudTitle">Keep a private backup</h2>
-        <p class="muted" data-text="cloudAbout">Save the four confirmed values for up to 30 days. Reopen the backup in this browser. The transcript and PDFs stay out of the backup.</p>
+        <h2 id="cloud-title" data-text="cloudTitle">{{cloudTitle}}</h2>
+        <p class="muted" data-text="cloudAbout">{{cloudAbout}}</p>
       </div>
       <div>
         <div class="row">
-          <button id="backup" class="button outline" type="button" disabled data-text="backup">Back up plan</button>
-          <button id="replace-backup" class="button outline" type="button" hidden data-text="replaceBackup">Replace backup with this plan</button>
-          <button id="restore" class="button quiet" type="button" data-text="restore">Restore backup</button>
-          <button id="remove-backup" class="button quiet" type="button" data-text="remove">Delete backup</button>
+          <button id="backup" class="button outline" type="button" disabled data-text="backup">{{backup}}</button>
+          <button id="replace-backup" class="button outline" type="button" hidden data-text="replaceBackup">{{replaceBackup}}</button>
+          <button id="restore" class="button quiet" type="button" data-text="restore">{{restore}}</button>
+          <button id="remove-backup" class="button quiet" type="button" data-text="remove">{{remove}}</button>
         </div>
         <p id="cloud-status" class="status" role="status"></p>
       </div>
@@ -139,20 +141,20 @@
       <div class="pdf-intro">
         <span class="doc-icon" aria-hidden="true">PDF</span>
         <div>
-          <h2 id="pdf-title" data-text="pdfTitle">Prepare a PDF attachment</h2>
-          <p class="muted" data-text="pdfDesc">Reorder, rotate or drop pages from a PDF. Your file stays in this browser.</p>
+          <h2 id="pdf-title" data-text="pdfTitle">{{pdfTitle}}</h2>
+          <p class="muted" data-text="pdfDesc">{{pdfDesc}}</p>
         </div>
       </div>
-      <label class="file-label" for="pdf-file" data-text="choosePdf">Choose a PDF</label>
+      <label class="file-label" for="pdf-file" data-text="choosePdf">{{choosePdf}}</label>
       <input id="pdf-file" type="file" accept=".pdf,application/pdf" aria-describedby="pdf-limit pdf-status">
-      <p id="pdf-limit" class="muted" data-text="pdfLimit">Up to 25 MB and 100 pages. Use the edited copy for scanned attachments. Keep the original for signed PDFs or fillable forms.</p>
+      <p id="pdf-limit" class="muted" data-text="pdfLimit">{{pdfLimit}}</p>
       <p id="pdf-status" class="status" role="status"></p>
-      <ol id="pdf-pages" aria-label="Pages"></ol>
-      <button id="export-pdf" class="button primary" type="button" disabled data-text="exportPdf">Download edited PDF</button>
+      <ol id="pdf-pages" aria-label="{{pagesLabel}}" data-label="pagesLabel"></ol>
+      <button id="export-pdf" class="button primary" type="button" disabled data-text="exportPdf">{{exportPdf}}</button>
     </section>
     <footer class="footer">
-      <p data-text="disclaimer">Independent tool. Follow the current scholarship notice and file through the official portal.</p>
-      <div class="row"><a href="https://egrantz.kerala.gov.in/Registration/get_allfaqs/" data-text="sourceScholarship">e-Grantz FAQ</a><a href="https://edistrict.kerala.gov.in/generalService.htm?event=faq" data-text="sourceCertificate">Kerala e-District FAQ</a></div>
+      <p data-text="disclaimer">{{disclaimer}}</p>
+      <div class="row"><a href="https://egrantz.kerala.gov.in/Registration/get_allfaqs/" data-text="sourceScholarship">{{sourceScholarship}}</a><a href="https://edistrict.kerala.gov.in/generalService.htm?event=faq" data-text="sourceCertificate">{{sourceCertificate}}</a></div>
     </footer>
   </main>
 </body>
