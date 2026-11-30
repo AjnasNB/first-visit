@@ -44,12 +44,22 @@
           <h2 id="intake-title" data-text="update">Tell us what’s ready</h2>
         </div>
         <label for="transcript" data-text="updateLabel">Your update in Malayalam or English</label>
-        <textarea id="transcript" rows="3" maxlength="500" dir="auto" autocomplete="off" aria-describedby="voice-tip"></textarea>
-        <p id="voice-tip" class="muted"><span data-text="voiceHint">Focus the field and use your Wispr Flow shortcut to dictate. Use days and document statuses only.</span> <a id="flow-link" href="https://docs.wisprflow.ai/articles/3152211871-setup-guide" data-text="flowHelp">Set up Wispr Flow</a></p>
+        <textarea id="transcript" rows="3" dir="auto" autocomplete="off" spellcheck="false" aria-describedby="voice-tip"></textarea>
+        <p id="voice-tip" class="muted" data-text="voiceHint">Keep the cursor in this box while Wispr Flow transcribes. Say how many working days are left and which documents are ready.</p>
         <div class="row actions">
-          <button id="review" type="button" class="button outline" data-text="review">Review update</button>
+          <button id="review" type="button" class="button outline" disabled data-text="review">Review update</button>
+          <button id="clear-transcript" type="button" class="button quiet" hidden data-text="clearTranscript">Clear transcript</button>
+        </div>
+        <details class="flow-guide">
+          <summary data-text="flowGuide">How to dictate with Wispr Flow</summary>
+          <p data-text="flowLanguage">For Malayalam, look for Malayalam in Wispr Flow’s language settings. This page’s language switch changes the interface.</p>
+          <p data-text="flowShortcut">Use your desktop shortcut, the Flow keyboard on iPhone, or the Flow Bubble on Android. Wait for the text to appear before reviewing it.</p>
+          <p data-text="flowPrivacy">Use document status only. Leave out names and ID numbers. Wispr Flow processes the audio. First Visit reads the inserted text in this page and does not save it.</p>
+          <p><a href="https://docs.wisprflow.ai/articles/6409258247-starting-your-first-dictation" data-text="flowHelp">Wispr Flow instructions</a> · <a href="https://docs.wisprflow.ai/articles/7971211038-fix-text-not-pasting-after-dictation" data-text="flowRecovery">If the transcript does not appear</a></p>
+        </details>
+        <div class="sample-actions row" aria-label="Fictional examples" data-label="samplesLabel">
           <button id="sample" type="button" class="button quiet" data-text="trySample">Try a sample</button>
-          <button id="follow-demo" type="button" class="button quiet" data-text="followSample">Sample follow-up</button>
+          <button id="follow-demo" type="button" class="button quiet" data-text="followSample">Try a follow-up</button>
         </div>
         <p id="voice-status" class="status" role="status"></p>
 
@@ -60,23 +70,26 @@
           </div>
           <div class="fields">
             <label for="days"><span data-text="days">Working days left</span>
-              <input id="days" name="working-days" type="number" min="0" max="366" required inputmode="numeric" autocomplete="off">
+              <input id="days" name="working-days" type="number" min="0" max="366" required inputmode="numeric" autocomplete="off" aria-describedby="days-note">
+              <span id="days-note" class="field-note" hidden data-text="daysNote">Confirm the exact number of working days.</span>
             </label>
             <label for="certificate"><span data-text="certificate">Income certificate</span>
-              <select id="certificate" name="certificate">
+              <select id="certificate" name="certificate" required aria-describedby="certificate-note">
                 <option value="unknown" data-text="unknown">Not sure</option>
                 <option value="absent" data-text="absent">I need a certificate</option>
                 <option value="unverified" data-text="unverified">Have it, acceptance unconfirmed</option>
                 <option value="accepted" data-text="accepted">College confirmed acceptance</option>
                 <option value="unusable" data-text="unusable">Expired or not accepted</option>
               </select>
+              <span id="certificate-note" class="field-note" hidden data-text="documentNote">Choose the current status, or select Not sure.</span>
             </label>
             <label for="college"><span data-text="college">College letter</span>
-              <select id="college" name="college">
+              <select id="college" name="college" required aria-describedby="college-note">
                 <option value="unknown" data-text="unknown">Not sure</option>
                 <option value="pending" data-text="pending">Still pending</option>
                 <option value="ready" data-text="ready">Ready</option>
               </select>
+              <span id="college-note" class="field-note" hidden data-text="documentNote">Choose the current status, or select Not sure.</span>
             </label>
           </div>
           <button class="button primary" type="submit" data-text="calculate">Update my plan</button>
@@ -89,7 +102,7 @@
           <p class="eyebrow" data-text="next">YOUR NEXT STEP</p>
         </div>
         <div class="recommendation" aria-live="polite">
-          <h2 id="next-title">Confirm the scholarship deadline</h2>
+          <h2 id="next-title" tabindex="-1">Confirm the scholarship deadline</h2>
           <p id="next-reason"></p>
           <p id="parallel" hidden></p>
         </div>

@@ -2,9 +2,12 @@ import './planner.js';
 import { createPlanEngine, today } from './plan.mjs';
 import { actions, messages, ml, sourceFor } from './copy.mjs';
 import { setupPdfEditor } from './pdf-editor.mjs';
+import { readUpdate } from './dictation.mjs';
 
 const el = id => document.getElementById(id);
 const localized = [...document.querySelectorAll('[data-text]')].map(node => [node, node.dataset.text, node.textContent]);
+const sampleGroup = document.querySelector('[data-label="samplesLabel"]');
+const transcript = el('transcript');
 const planner = globalThis.FirstVisitPlanner;
 const { readPlan, recommend } = createPlanEngine(planner);
 const planKey = 'first-visit-product-plan';
@@ -35,9 +38,14 @@ let language = readLocal(langKey) === 'ml' ? 'ml' : 'en';
 let pending = false;
 let backupConflict = false;
 let renderedDay;
+let daysCheckedOn = null;
+let reviewedText = '';
+let sampleMode = false;
+const unresolved = new Set();
 
 function status(id, key, failed = false) {
   const node = el(id);
+  if (node.dataset.message === key && node.hasAttribute('data-error') === failed) return;
   node.dataset.message = key;
   node.textContent = messages[language][key] || '';
   node.toggleAttribute('data-error', failed);
@@ -45,8 +53,33 @@ function status(id, key, failed = false) {
 
 function applyFacts(facts) {
   for (const [key, value] of Object.entries(facts)) {
-    if (controls[key]) controls[key].value = value ?? '';
+    if (controls[key]) {
+      controls[key].value = value ?? '';
+      resolveField(key);
+    }
   }
+  if (Object.hasOwn(facts, 'days')) daysCheckedOn = facts.days === null ? null : facts.checkedOn ?? today();
+}
+
+function flagField(key) {
+  unresolved.add(key);
+  controls[key].value = '';
+  controls[key].setAttribute('aria-invalid', 'true');
+  el(`${key}-note`).hidden = false;
+}
+
+function resolveField(key) {
+  unresolved.delete(key);
+  controls[key].removeAttribute('aria-invalid');
+  el(`${key}-note`).hidden = true;
+}
+
+function showTranscriptActions() {
+  const hasText = Boolean(transcript.value.trim());
+  el('review').disabled = !hasText;
+  el('clear-transcript').hidden = !transcript.value;
+  el('sample').disabled = hasText && !sampleMode;
+  el('follow-demo').disabled = hasText && !sampleMode;
 }
 
 function render() {
@@ -86,20 +119,37 @@ function updateLanguage() {
   for (const [node, key, english] of localized) {
     node.textContent = language === 'ml' ? ml[key] || english : english;
   }
+  sampleGroup.setAttribute('aria-label', language === 'ml' ? ml.samplesLabel : 'Fictional examples');
   for (const id of ['voice-status', 'plan-status', 'cloud-status', 'pdf-status']) {
     const node = el(id);
     if (node.dataset.message) node.textContent = messages[language][node.dataset.message] || '';
   }
-  el('transcript').placeholder = language === 'ml' ? samples[0] : 'Four working days left. I have an old income certificate. College letter pending.';
+  transcript.placeholder = language === 'ml' ? samples[0] : 'Four working days left. I have an old income certificate. College letter pending.';
   render();
   pdf.refresh();
 }
 
 function extract() {
-  const { facts, conflicts } = planner.extractFacts(el('transcript').value);
+  if (transcript.value.length > 1500) {
+    status('voice-status', 'tooLong', true);
+    transcript.focus();
+    return;
+  }
+  const { facts, conflicts } = readUpdate(transcript.value);
+  const hasFacts = Object.keys(facts).length > 0;
+  reviewedText = transcript.value;
   applyFacts(facts);
-  const key = conflicts.length ? 'conflict' : Object.keys(facts).length ? 'recognized' : 'empty';
-  status('voice-status', key, conflicts.length > 0);
+  for (const key of conflicts) flagField(key);
+  const key = unresolved.size ? 'conflict' : hasFacts ? 'recognized' : 'empty';
+  status('voice-status', key, unresolved.size > 0);
+}
+
+function clearTranscript() {
+  transcript.value = '';
+  reviewedText = '';
+  sampleMode = false;
+  showTranscriptActions();
+  status('voice-status', unresolved.size ? 'conflict' : '', unresolved.size > 0);
 }
 
 function commit(next) {
@@ -110,7 +160,7 @@ function commit(next) {
 }
 
 function currentDraft() {
-  return JSON.stringify([el('transcript').value, ...Object.values(controls).map(control => control.value)]);
+  return JSON.stringify([transcript.value, ...Object.values(controls).map(control => control.value)]);
 }
 
 async function backupRequest(operation) {
@@ -156,7 +206,9 @@ async function backupRequest(operation) {
       const next = readPlan(data.plan);
       if (!next) throw new Error('Invalid backup');
       applyFacts(next);
+      clearTranscript();
       commit(next);
+      refreshDay();
       status('cloud-status', 'restored');
     }
   } catch {
@@ -169,22 +221,54 @@ async function backupRequest(operation) {
 }
 
 el('review').addEventListener('click', extract);
-el('sample').addEventListener('click', () => {
-  el('transcript').value = samples[0];
-  extract();
+transcript.addEventListener('input', () => {
+  sampleMode = false;
+  showTranscriptActions();
+  if (transcript.value.trim() && transcript.value !== reviewedText) status('voice-status', 'readyToReview');
+  else status('voice-status', unresolved.size ? 'conflict' : '', unresolved.size > 0);
 });
-el('follow-demo').addEventListener('click', () => {
-  el('transcript').value = samples[1];
-  extract();
+el('clear-transcript').addEventListener('click', () => {
+  clearTranscript();
+  transcript.focus();
 });
+for (const [id, index] of [['sample', 0], ['follow-demo', 1]]) {
+  el(id).addEventListener('click', () => {
+    sampleMode = true;
+    transcript.value = samples[index];
+    showTranscriptActions();
+    extract();
+  });
+}
+for (const [name, control] of Object.entries(controls)) {
+  control.addEventListener('input', () => {
+    if (name === 'days') daysCheckedOn = today();
+    if (control.validity.valid) resolveField(name);
+    if (!unresolved.size && el('voice-status').dataset.message === 'conflict') status('voice-status', 'recognized');
+  });
+}
 el('facts').addEventListener('submit', event => {
   event.preventDefault();
+  if (transcript.value.trim() && transcript.value !== reviewedText) {
+    status('voice-status', 'reviewBeforeSaving', true);
+    el('review').focus();
+    return;
+  }
+  refreshDay();
+  if (unresolved.size) {
+    controls[unresolved.values().next().value].reportValidity();
+    return;
+  }
   const checked = readPlan({
     days: controls.days.valueAsNumber, certificate: controls.certificate.value,
     college: controls.college.value, checkedOn: today(),
   });
-  if (checked) commit(checked);
-  else status('plan-status', 'invalid', true);
+  if (!checked) {
+    status('plan-status', 'invalid', true);
+    return;
+  }
+  clearTranscript();
+  commit(checked);
+  el('next-title').focus();
 });
 el('language').addEventListener('click', () => {
   language = language === 'en' ? 'ml' : 'en';
@@ -192,7 +276,9 @@ el('language').addEventListener('click', () => {
   updateLanguage();
 });
 function refreshDay() {
-  if (plan && renderedDay !== today()) render();
+  const current = today();
+  if (controls.days.value && daysCheckedOn !== current) flagField('days');
+  if (plan && renderedDay !== current) render();
 }
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) refreshDay();
@@ -206,8 +292,7 @@ el('clear-local').addEventListener('click', () => {
   plan = null;
   writeLocal(planKey, null);
   applyFacts(defaults);
-  el('transcript').value = '';
-  status('voice-status', '');
+  clearTranscript();
   status('plan-status', 'cleared');
   render();
 });
@@ -217,3 +302,5 @@ for (const [button, verb] of [['backup', 'backup'], ['replace-backup', 'replace'
 const pdf = setupPdfEditor(el, (key, error) => status('pdf-status', key, error), key => messages[language][key]);
 applyFacts(plan || defaults);
 updateLanguage();
+refreshDay();
+showTranscriptActions();

@@ -62,7 +62,12 @@ textarea, select, input[type=number] {width: 100%; margin-top: 5px; border: 1px 
 textarea {display: block; min-height: 86px; resize: vertical}
 textarea::placeholder {color: #57685e}
 .muted {color: var(--muted); font-size: .9rem}
-#voice-tip {margin: 7px 0 12px}
+#voice-tip {margin: 7px 0 10px}
+.flow-guide {margin-top: 10px; padding: 3px 10px; border: 1px solid var(--border); border-radius: 7px; color: var(--muted); font-size: .89rem}
+.flow-guide summary {min-height: 38px; padding-block: 8px; cursor: pointer; font-weight: 700; color: var(--green)}
+.flow-guide p {margin-bottom: 8px; max-width: 58ch}
+.sample-actions {margin-top: 3px; gap: 3px}
+.sample-actions .button {padding-inline: 8px; font-size: .87rem}
 .row {display: flex; flex-wrap: wrap; align-items: center; gap: 8px}
 .button {border-radius: 7px; padding: 8px 13px; min-height: 44px; border: 1px solid transparent; font-weight: 720; line-height: 1.25; transition: background .15s ease}
 .primary {background: var(--green); color: white}
@@ -72,6 +77,8 @@ textarea::placeholder {color: #57685e}
 .outline:enabled:hover, .quiet:enabled:hover {background: #edf0e0}
 .status {min-height: 1.5em; font-size: .89rem; margin-top: .45rem}
 .status[data-error] {color: #802f1b}
+.field-note {display: block; margin-top: 4px; font-size: .84rem; color: #802f1b; font-weight: 600}
+.fields [aria-invalid=true] {border-color: #a4472f}
 .facts {border-top: 1px solid var(--border); padding-top: 15px; margin-top: 7px}
 .fields {display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; margin-bottom: 14px}
 .fields label:first-child {grid-column: 1 / -1; max-width: 210px}
@@ -110,7 +117,9 @@ input[type=file]::file-selector-button {font: inherit; min-height: 44px; padding
   .workspace {grid-template-columns: 1fr}
   .restore {grid-template-columns: 1fr; gap: 10px}
   .hero {grid-template-columns: 1fr; gap: 14px}
-  .hero-aside {display: none}
+  .hero-aside {font-size: .83rem}
+  .hero-aside span {display: inline-block; margin-inline-end: 10px}
+  .hero-aside span::before {width: 1.05rem}
 }
 @media (max-width: 490px) {
   .shell {width: calc(100% - 26px)}
