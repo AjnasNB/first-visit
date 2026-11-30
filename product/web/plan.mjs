@@ -32,6 +32,9 @@ export function createPlanEngine(planner) {
   function recommend(plan, now = new Date()) {
     if (!plan) return { action: 'check-deadline', risk: null };
     if (plan.checkedOn !== today(now)) return { action: 'refresh', risk: null };
+    if (plan.days === 0 && plan.certificate === 'accepted' && plan.college === 'ready') {
+      return { action: 'submit-today', risk: 'deadline' };
+    }
     return planner.nextAction(plan);
   }
   return { readPlan, recommend };

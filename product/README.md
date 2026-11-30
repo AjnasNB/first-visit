@@ -6,7 +6,7 @@ The live product is at [firstvisit.ajnasnb.com](https://firstvisit.ajnasnb.com/)
 
 1. Focus the update field and use Wispr Flow to dictate in Malayalam or English. Try the fictional samples to see the first recommendation and then update it. Wispr Flow has its own account, network, and microphone settings.
 2. Review the three facts, edit them if needed, and choose **Update my plan**. The device copy stores the three confirmed fields and the last-checked date. Edit the fields and update again to recalculate.
-3. **Back up plan** opts into a private 30-day copy in Cloudflare D1. The secure, host-only browser cookie is required to restore this copy. Clearing the cookie ends access. **Delete backup** erases the server row and browser session cookie. The device copy has its own clear action.
+3. **Back up plan** opts into a private 30-day copy in Cloudflare D1. The secure, host-only browser cookie is required to restore this copy. Clearing the cookie ends access. If a backup changed in another tab, you can choose which copy to keep. **Delete backup** erases the server row and browser session cookie. The device copy has its own clear action.
 4. Select an unencrypted PDF to reorder, rotate, or remove pages in the browser. Export creates a new copy. Keep signed and fillable originals. Compare the exported file with the applicable portal limits.
 
 The planner receives suggested text from the existing system dictation field. It holds the transcript in memory. The backup sends only working days, the two document statuses, the last-checked date, and an update version. PDF data stays in browser memory. No government account access is required. Verify requirements and file in the appropriate official portal.

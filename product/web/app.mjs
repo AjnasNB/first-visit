@@ -33,6 +33,8 @@ try { plan = readPlan(JSON.parse(readLocal(planKey))); } catch { plan = null; }
 let version = readLocal(versionKey);
 let language = readLocal(langKey) === 'ml' ? 'ml' : 'en';
 let pending = false;
+let backupConflict = false;
+let renderedDay;
 
 function status(id, key, failed = false) {
   const node = el(id);
@@ -48,7 +50,9 @@ function applyFacts(facts) {
 }
 
 function render() {
-  const result = recommend(plan);
+  const now = new Date();
+  renderedDay = today(now);
+  const result = recommend(plan, now);
   const words = actions[result.action];
   [el('next-title').textContent, el('next-reason').textContent] = words[language];
   const source = sourceFor(words.source, language);
@@ -68,7 +72,9 @@ function render() {
   }
   el('print').disabled = !plan;
   el('clear-local').disabled = !plan;
-  el('backup').disabled = pending || !plan;
+  el('backup').disabled = pending || !plan || backupConflict;
+  el('replace-backup').hidden = !backupConflict || !plan;
+  el('replace-backup').disabled = pending;
   el('restore').disabled = pending;
   el('remove-backup').disabled = pending;
 }
@@ -103,25 +109,47 @@ function commit(next) {
   status('plan-status', stored ? 'saved' : 'localError', !stored);
 }
 
+function currentDraft() {
+  return JSON.stringify([el('transcript').value, ...Object.values(controls).map(control => control.value)]);
+}
+
 async function backupRequest(operation) {
+  if (pending) return;
+  const originalPlan = plan;
+  const draft = currentDraft();
   pending = true;
   render();
   status('cloud-status', '');
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
   try {
-    const method = { backup: 'PUT', restore: 'GET', remove: 'DELETE' }[operation];
+    const send = request => fetch('./api/plan', { ...request, signal: controller.signal });
+    const method = { backup: 'PUT', replace: 'PUT', restore: 'GET', remove: 'DELETE' }[operation];
+    let targetVersion = version;
+    if (operation === 'replace') {
+      const latest = await send({ method: 'GET' });
+      if (!latest.ok) throw new Error('Backup unavailable');
+      targetVersion = (await latest.json()).version || null;
+    }
     const request = method === 'PUT'
-      ? { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ version, plan }) }
+      ? { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ version: targetVersion, plan: originalPlan }) }
       : { method };
-    const response = await fetch('./api/plan', request);
+    const response = await send(request);
     if (response.status === 409) {
+      backupConflict = true;
       status('cloud-status', 'stale', true);
       return;
     }
     if (!response.ok) throw new Error('Backup unavailable');
     const data = await response.json();
+    if (operation === 'restore' && data.plan && (plan !== originalPlan || currentDraft() !== draft)) {
+      status('cloud-status', 'changedWhileRestoring');
+      return;
+    }
+    backupConflict = false;
     version = data.version || null;
     writeLocal(versionKey, version);
-    if (operation === 'backup') status('cloud-status', 'backedUp');
+    if (method === 'PUT') status('cloud-status', plan === originalPlan ? 'backedUp' : 'changedWhileSaving');
     else if (operation === 'remove') status('cloud-status', 'deleted');
     else if (!data.plan) status('cloud-status', 'noBackup');
     else {
@@ -134,6 +162,7 @@ async function backupRequest(operation) {
   } catch {
     status('cloud-status', 'network', true);
   } finally {
+    clearTimeout(timeout);
     pending = false;
     render();
   }
@@ -162,7 +191,17 @@ el('language').addEventListener('click', () => {
   writeLocal(langKey, language);
   updateLanguage();
 });
-el('print').addEventListener('click', () => window.print());
+function refreshDay() {
+  if (plan && renderedDay !== today()) render();
+}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) refreshDay();
+});
+window.addEventListener('pageshow', refreshDay);
+el('print').addEventListener('click', () => {
+  refreshDay();
+  window.print();
+});
 el('clear-local').addEventListener('click', () => {
   plan = null;
   writeLocal(planKey, null);
@@ -172,7 +211,7 @@ el('clear-local').addEventListener('click', () => {
   status('plan-status', 'cleared');
   render();
 });
-for (const [button, verb] of [['backup', 'backup'], ['restore', 'restore'], ['remove-backup', 'remove']]) {
+for (const [button, verb] of [['backup', 'backup'], ['replace-backup', 'replace'], ['restore', 'restore'], ['remove-backup', 'remove']]) {
   el(button).addEventListener('click', () => backupRequest(verb));
 }
 const pdf = setupPdfEditor(el, (key, error) => status('pdf-status', key, error), key => messages[language][key]);

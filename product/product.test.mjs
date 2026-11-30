@@ -22,6 +22,13 @@ test('only confirmed fields are allowed through the plan serializer', () => {
   assert.equal(readPlan({ ...good, days: 1.5 }, time), null);
 });
 
+test('the deadline-day plan distinguishes ready documents from missing proof', () => {
+  const lastDay = { ...good, days: 0, certificate: 'accepted', college: 'ready' };
+  assert.deepEqual(recommend(lastDay, time), { action: 'submit-today', risk: 'deadline' });
+  assert.equal(recommend({ ...lastDay, college: 'pending' }, time).action, 'deadline');
+  assert.equal(recommend({ ...lastDay, checkedOn: '2026-11-29' }, time).action, 'refresh');
+});
+
 test('backup rejects cross-site writes and oversized bodies before database access', async () => {
   const url = 'https://firstvisit.ajnasnb.com/api/plan';
   const foreign = await worker.fetch(new Request(url, {
